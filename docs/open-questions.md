@@ -9,7 +9,7 @@
 5. ¿Modo online de solo lectura? No se implementó.
 6. Árboles de autorización profundos en móvil: hoy se indentan; no se probó con árboles de más de dos niveles en pantalla.
 7. ¿Con qué wallets o personas validar?
-8. En los casos sin transacción real, el XDR se deriva del caso y la tarjeta "Transacción" muestra la cuenta de relleno (todo ceros) y comisión 0. Hay una nota "XDR derivado", pero puede confundir en una prueba con usuarios. ¿Ocultar esa tarjeta?
+8. Resuelto: en los casos con XDR derivado no se muestra la tarjeta "Transacción" (su cuenta y comisión son de relleno); arriba sale el aviso "Caso de ejemplo, sin transacción real" (texto provisional). El panel de datos crudos sigue mostrando el XDR completo.
 
 ## Sobre el borrador y KHADEVS
 

@@ -76,6 +76,7 @@
   "auth.inside": "Also authorizes, inside this call:",
   "auth.none": "This operation carries no authorization entries.",
 
+  "tx.example": "Example case, no real transaction",
   "tx.title": "Transaction",
   "tx.source": "Source account",
   "tx.feeSource": "Fee paid by",

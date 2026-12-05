@@ -186,6 +186,11 @@ function Operation({ op }: { op: OperationView }) {
 export function Screen({ view }: { view: ScreenView }) {
   return (
     <div className="screen">
+      {view.example && (
+        <p className="warning">
+          <T atom={view.example} />
+        </p>
+      )}
       {view.warnings.map((w, i) => (
         <p className="warning" key={i}>
           <T atom={w} />

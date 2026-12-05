@@ -15,7 +15,7 @@ export function screens(id: string, locale: Locale, extra: Partial<ViewOptions> 
     const decoded = decodeInput(input.xdr);
     if (!decoded.ok) throw new Error(decoded.error);
     const result = render(context, decoded.decoded);
-    const view = buildView(result, { locale, context, ...extra });
+    const view = buildView(result, { locale, context, derived: input.derived, ...extra });
     return { decoded: decoded.decoded, result, view, html: renderToStaticMarkup(<Screen view={view} />) };
   });
 }

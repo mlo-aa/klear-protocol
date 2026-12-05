@@ -20,7 +20,6 @@ const CHROME: Record<Locale, Record<string, string>> = {
     example: "Cargar un caso",
     none: "— ninguno —",
     part: "Parte del caso",
-    derived: "XDR derivado del caso (no es una transacción real)",
     real: "Transacción real de mainnet",
     invalid: "No se pudo leer: no es un XDR de transacción, de autorización ni una preimagen admitida.",
     failed: "No se pudo interpretar este XDR.",
@@ -36,7 +35,6 @@ const CHROME: Record<Locale, Record<string, string>> = {
     example: "Carregar um caso",
     none: "— nenhum —",
     part: "Parte do caso",
-    derived: "XDR derivado do caso (não é uma transação real)",
     real: "Transação real da mainnet",
     invalid: "Não foi possível ler: não é um XDR de transação, de autorização nem uma pré-imagem aceita.",
     failed: "Não foi possível interpretar este XDR.",
@@ -52,7 +50,6 @@ const CHROME: Record<Locale, Record<string, string>> = {
     example: "Load a case",
     none: "— none —",
     part: "Part of the case",
-    derived: "XDR derived from the case (not a real transaction)",
     real: "Real mainnet transaction",
     invalid: "Could not read this: not a transaction, authorization entry or supported preimage XDR.",
     failed: "This XDR could not be interpreted.",
@@ -102,12 +99,12 @@ export function App() {
     if (!decoded.ok) return { decoded, view: null, error: decoded.error === "empty" ? null : "invalid" };
     try {
       const result = render(loaded.context, decoded.decoded);
-      return { decoded, view: buildView(result, { locale, context: loaded.context }), error: null };
+      return { decoded, view: buildView(result, { locale, context: loaded.context, derived: current?.derived }), error: null };
     } catch (e) {
       console.error(e);
       return { decoded, view: null, error: "failed" };
     }
-  }, [input, loaded, locale]);
+  }, [input, current, loaded, locale]);
 
   return (
     <main>
@@ -177,7 +174,7 @@ export function App() {
           }}
         />
       </label>
-      {current && <p className="muted">{current.derived ? ui.derived : ui.real}</p>}
+      {current && !current.derived && <p className="muted">{ui.real}</p>}
 
       {loaded.documentsIgnored.length > 0 && (
         <div className="warning">

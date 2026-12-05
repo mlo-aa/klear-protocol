@@ -76,6 +76,7 @@
   "auth.inside": "Además autoriza, dentro de esta llamada:",
   "auth.none": "Esta operación no trae entradas de autorización.",
 
+  "tx.example": "Caso de ejemplo, sin transacción real",
   "tx.title": "Transacción",
   "tx.source": "Cuenta de origen",
   "tx.feeSource": "Comisión pagada por",

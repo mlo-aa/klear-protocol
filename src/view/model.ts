@@ -73,6 +73,8 @@ export interface OperationView {
 }
 
 export interface ScreenView {
+  /** shown on top when the XDR was built from a case */
+  example?: Atom;
   warnings: Atom[];
   title?: Atom;
   lines: Line[];
@@ -85,6 +87,8 @@ export interface ViewOptions {
   context: Context;
   messages?: Record<Locale, Messages>;
   translations?: DescriptorTranslation[];
+  /** the XDR was built from a case: its transaction header is filler, so it is not shown */
+  derived?: boolean;
 }
 
 /** Escapes anything outside printable ASCII, for text that quotes untrusted input. */
@@ -286,16 +290,20 @@ class Builder {
 
   screen(result: Result): ScreenView {
     const view: ScreenView = { warnings: [], lines: [], operations: [], auth: [] };
+    // copy: provisional
+    if (this.options.derived) view.example = this.say("tx.example");
     if (result.type !== "transaction") {
       if (result.type === "preimage" && result.networkMismatch) view.warnings.push(this.say("tx.networkMismatch"));
       view.auth = [this.auth(result.entry, 0)];
       return view;
     }
-    view.title = this.say("tx.title");
-    view.lines.push({ label: this.say("tx.source"), value: [xdr(result.source, "address")] });
-    if (result.feeSource) view.lines.push({ label: this.say("tx.feeSource"), value: [xdr(result.feeSource, "address")] });
-    view.lines.push({ label: this.say("tx.fee"), value: [xdr(result.fee)] });
-    if (result.memo !== "none") view.lines.push({ label: this.say("tx.memo"), value: [xdr(JSON.stringify(result.memo), "code")] });
+    if (!this.options.derived) {
+      view.title = this.say("tx.title");
+      view.lines.push({ label: this.say("tx.source"), value: [xdr(result.source, "address")] });
+      if (result.feeSource) view.lines.push({ label: this.say("tx.feeSource"), value: [xdr(result.feeSource, "address")] });
+      view.lines.push({ label: this.say("tx.fee"), value: [xdr(result.fee)] });
+      if (result.memo !== "none") view.lines.push({ label: this.say("tx.memo"), value: [xdr(JSON.stringify(result.memo), "code")] });
+    }
     view.operations = result.operations.map((op, i): OperationView => {
       const title = this.say("tx.operation", { index: i + 1 });
       if (op.kind === "classic")
