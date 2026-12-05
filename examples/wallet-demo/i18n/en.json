@@ -1,0 +1,18 @@
+{
+  "title": "Example wallet with Klear",
+  "heading": "Example wallet",
+  "intro": "Simulation: there are no keys, and nothing is signed or sent.",
+  "language": "Language",
+  "samples": {
+    "aquarius-swap-chained": "Token swap",
+    "blend-submit": "Lending position",
+    "mint-batch": "Batch mint"
+  },
+  "sign": "Sign",
+  "ask": "What are you about to authorize?",
+  "undescribed": "Parts with no description: {count}. Check them before confirming.",
+  "cancel": "Cancel",
+  "confirm": "Confirm (simulated)",
+  "confirmed": "Confirmed in the simulation. Nothing was signed.",
+  "cancelled": "Cancelled."
+}

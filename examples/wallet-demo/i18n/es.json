@@ -1,0 +1,18 @@
+{
+  "title": "Wallet de ejemplo con Klear",
+  "heading": "Wallet de ejemplo",
+  "intro": "Simulación: no hay claves, no se firma ni se envía nada.",
+  "language": "Idioma",
+  "samples": {
+    "aquarius-swap-chained": "Intercambio de tokens",
+    "blend-submit": "Posición de préstamo",
+    "mint-batch": "Emisión en lote"
+  },
+  "sign": "Firmar",
+  "ask": "¿Qué estás por autorizar?",
+  "undescribed": "Partes sin descripción: {count}. Revisalas antes de confirmar.",
+  "cancel": "Cancelar",
+  "confirm": "Confirmar (simulado)",
+  "confirmed": "Confirmado en la simulación. No se firmó nada.",
+  "cancelled": "Cancelado."
+}

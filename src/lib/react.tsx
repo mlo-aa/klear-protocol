@@ -1,5 +1,8 @@
 // Entry "klear-protocol/react". Draws the same components as the web viewer.
 import { useEffect, useRef, useState } from "react";
+import en from "../i18n/viewer/en.json";
+import es from "../i18n/viewer/es.json";
+import ptBR from "../i18n/viewer/pt-BR.json";
 import { Screen } from "../ui/components/TxCard";
 import type { ScreenView } from "../view/model";
 import { describeScreen, KlearError } from "./describe.js";
@@ -19,24 +22,7 @@ export interface KlearViewProps {
   className?: string;
 }
 
-// copy: provisional
-const FAILED: Record<KlearLang, Record<KlearError["code"], string>> = {
-  es: {
-    empty: "No hay ningún XDR para mostrar.",
-    invalid: "No se pudo leer: no es un XDR de transacción, de autorización ni una preimagen admitida.",
-    failed: "No se pudo interpretar este XDR.",
-  },
-  "pt-BR": {
-    empty: "Não há nenhum XDR para mostrar.",
-    invalid: "Não foi possível ler: não é um XDR de transação, de autorização nem uma pré-imagem aceita.",
-    failed: "Não foi possível interpretar este XDR.",
-  },
-  en: {
-    empty: "There is no XDR to show.",
-    invalid: "Could not read this: not a transaction, authorization entry or supported preimage XDR.",
-    failed: "This XDR could not be interpreted.",
-  },
-};
+const MESSAGES: Record<KlearLang, Record<KlearError["code"], string>> = { es, "pt-BR": ptBR, en };
 
 type Shown = { key: string; screen?: ScreenView; error?: KlearError };
 
@@ -81,7 +67,7 @@ export function KlearView({ xdr, network, lang, theme = "auto", context, onResul
   return (
     <div className={className ? `klear ${className}` : "klear"} data-theme={theme === "auto" ? undefined : theme} aria-busy={!fresh} aria-live="polite">
       {fresh?.screen && <Screen view={fresh.screen} />}
-      {fresh?.error && <p className="warning">{FAILED[lang][fresh.error.code]}</p>}
+      {fresh?.error && <p className="warning">{MESSAGES[lang][fresh.error.code]}</p>}
     </div>
   );
 }

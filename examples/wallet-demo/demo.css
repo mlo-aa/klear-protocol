@@ -10,3 +10,5 @@ button:disabled { opacity: .4; cursor: default; }
 .scroll { flex: 1; min-height: 0; overflow: auto; }
 .note { margin: 0; }
 .actions { display: flex; justify-content: space-between; gap: 12px; }
+.lang { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+select { font: inherit; padding: 4px 8px; }
