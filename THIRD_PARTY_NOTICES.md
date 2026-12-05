@@ -46,3 +46,7 @@ Space Grotesk e IBM Plex Mono, vía `@fontsource` 5.3.0, servidas desde el propi
 Texto de la licencia: https://www.apache.org/licenses/LICENSE-2.0
 
 Si se publica una compilación (`dist/`), hay que incluir el texto completo de Apache-2.0 y revisar los avisos de las demás dependencias empaquetadas (React, MIT, entre otras).
+
+## La librería compilada (`dist-lib/`)
+
+Incluye una copia sin cambios del wasm de `@stellar/stellar-xdr-json` 30.0.0, con el nombre `klear_xdr.wasm` (Apache-2.0), y las especificaciones, descriptores y datos de KHADEVS (MIT, arriba) con los que se leen los XDR. `@stellar/stellar-sdk` y React no se copian: son dependencias.

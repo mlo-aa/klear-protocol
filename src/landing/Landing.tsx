@@ -133,7 +133,7 @@ const STATS: { label: string; value: string; text: string; count?: boolean }[] =
   { label: "LICENCIA", value: "Apache-2.0", text: "Open source" },
   { label: "RED", value: "Sin red", text: "No hace llamadas a la red" },
   { label: "IDIOMAS", value: "3", text: "es · pt-BR · en", count: true },
-  { label: "PRUEBAS", value: "161", text: "Pruebas automatizadas", count: true },
+  { label: "PRUEBAS", value: "170", text: "Pruebas automatizadas", count: true },
 ];
 
 export function Landing() {
