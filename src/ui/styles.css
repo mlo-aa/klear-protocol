@@ -1,0 +1,213 @@
+/* DESIGN: Emilio — layout only; colours and sizes come from tokens/tokens.css. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: var(--text-m) / 1.45 var(--font-body);
+}
+main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+h1 {
+  font-size: var(--text-l);
+  margin: 0;
+}
+h2,
+h3 {
+  font-size: var(--text-m);
+  margin: var(--space-6) 0 var(--space-2);
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+label {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-s);
+  color: var(--color-muted);
+}
+select,
+textarea {
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-s);
+  padding: var(--space-2);
+  max-width: 100%;
+}
+textarea {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: var(--text-s);
+  resize: vertical;
+}
+.muted,
+footer,
+.inside {
+  color: var(--color-muted);
+  font-size: var(--text-s);
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+.card,
+.tx,
+.raw-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+  padding: var(--space-4);
+}
+.tx h2 {
+  margin-top: 0;
+}
+.card-raw {
+  border-style: dashed;
+  border-width: 2px;
+}
+.badge {
+  display: inline-block;
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-s);
+  font-size: var(--text-s);
+  font-weight: 700;
+}
+.badge-described {
+  background: var(--color-described-bg);
+  color: var(--color-described-text);
+}
+.badge-described::before {
+  content: "✓ ";
+}
+.badge-raw {
+  background: var(--color-raw-bg);
+  color: var(--color-raw-text);
+}
+.badge-raw::before {
+  content: "⚠ ";
+}
+.card .intent {
+  font-size: var(--text-l);
+  margin: var(--space-3) 0 var(--space-2);
+}
+.warning,
+.notice {
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  border-radius: var(--radius-s);
+  padding: var(--space-2) var(--space-3);
+}
+.notice {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-s);
+}
+.reason {
+  margin: var(--space-3) 0;
+}
+.reason p {
+  margin: var(--space-1) 0;
+}
+dl {
+  margin: var(--space-2) 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(7rem, 11rem) 1fr;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.row:last-child {
+  border-bottom: 0;
+}
+dt {
+  color: var(--color-muted);
+}
+dd {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.address,
+.issuer {
+  min-width: 0;
+}
+.copy,
+.issuer-toggle {
+  font: inherit;
+  color: var(--color-accent);
+  background: none;
+  border: 0;
+  padding: 0 var(--space-1);
+  cursor: pointer;
+}
+.issuer-toggle {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  text-decoration: underline dotted;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.copy {
+  min-width: 24px;
+  min-height: 24px;
+}
+.copy::after {
+  content: "⧉";
+}
+.copy.copied::after {
+  content: "✓";
+}
+summary {
+  cursor: pointer;
+  padding: var(--space-2) 0;
+}
+.tree {
+  list-style: none;
+  margin: 0;
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-border);
+}
+.tree li + li {
+  margin-top: var(--space-3);
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: var(--text-s);
+  max-height: 20rem;
+  overflow: auto;
+}
+.raw-panel {
+  margin-top: var(--space-6);
+}
+
+@media (max-width: 30rem) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+  main {
+    padding: var(--space-3);
+  }
+  .tree {
+    padding-left: var(--space-2);
+  }
+}

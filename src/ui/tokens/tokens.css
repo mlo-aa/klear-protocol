@@ -1,0 +1,51 @@
+/* DESIGN: Emilio — every value here is provisional. Text colours meet WCAG AA on their background. */
+:root {
+  color-scheme: light dark;
+
+  --color-bg: #f6f6f4;
+  --color-surface: #ffffff;
+  --color-text: #1a1a18;
+  --color-muted: #55554f;
+  --color-border: #d4d4ce;
+  --color-accent: #1d4ed8;
+
+  --color-described-bg: #dcfce7;
+  --color-described-text: #14532d;
+  --color-raw-bg: #ffedd5;
+  --color-raw-text: #7c2d12;
+  --color-warning-bg: #fef3c7;
+  --color-warning-text: #713f12;
+
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --text-s: 0.8125rem;
+  --text-m: 1rem;
+  --text-l: 1.375rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+
+  --radius-s: 6px;
+  --radius-m: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #121211;
+    --color-surface: #1c1c1a;
+    --color-text: #f1f1ec;
+    --color-muted: #b4b4ac;
+    --color-border: #3a3a35;
+    --color-accent: #93c5fd;
+
+    --color-described-bg: #14532d;
+    --color-described-text: #dcfce7;
+    --color-raw-bg: #7c2d12;
+    --color-raw-text: #ffedd5;
+    --color-warning-bg: #4d3207;
+    --color-warning-text: #fef3c7;
+  }
+}

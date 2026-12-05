@@ -1,0 +1,49 @@
+{
+  "$locale": "es",
+  "$status": "proposal-not-in-draft; copy: provisional",
+  "descriptorSha256": "bb276edf5b51998d9afa29aba0a6b720dc26850b2753c33b67afb8689be1b0de",
+  "functions": {
+    "transfer": {
+      "intent": "Enviar tokens",
+      "fields": {
+        "amount": {
+          "label": "Monto"
+        },
+        "to": {
+          "label": "Destino"
+        },
+        "from": {
+          "label": "Desde"
+        }
+      }
+    },
+    "approve": {
+      "intent": "Aprobar gasto de tokens",
+      "fields": {
+        "spender": {
+          "label": "Quién podrá gastar"
+        },
+        "amount": {
+          "label": "Límite autorizado"
+        },
+        "expiration_ledger": {
+          "label": "Vence (ledger)"
+        },
+        "from": {
+          "label": "Dueño"
+        }
+      }
+    },
+    "burn": {
+      "intent": "Quemar tokens",
+      "fields": {
+        "amount": {
+          "label": "Monto"
+        },
+        "from": {
+          "label": "Desde"
+        }
+      }
+    }
+  }
+}

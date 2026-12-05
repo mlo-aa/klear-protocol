@@ -1,0 +1,21 @@
+{
+  "$locale": "es",
+  "$status": "proposal-not-in-draft; copy: provisional",
+  "descriptorSha256": "3544099849542b7f30da312ef2c153945dcc0671a496a26a41a4f7e70113d705",
+  "functions": {
+    "swap": {
+      "intent": "Intercambiar tokens",
+      "fields": {
+        "in_amount": {
+          "label": "Pagás"
+        },
+        "out_min": {
+          "label": "Recibís (mínimo)"
+        },
+        "user": {
+          "label": "Cuenta"
+        }
+      }
+    }
+  }
+}

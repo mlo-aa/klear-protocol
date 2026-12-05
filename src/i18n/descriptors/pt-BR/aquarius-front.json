@@ -1,0 +1,24 @@
+{
+  "$locale": "pt-BR",
+  "$status": "proposal-not-in-draft; copy: provisional",
+  "descriptorSha256": "f36016d1771ab9a02971a3aafbc549ed053192766997a59a5b6eb4e7f776e3e2",
+  "functions": {
+    "swap_chained": {
+      "intent": "Trocar tokens",
+      "fields": {
+        "in_amount": {
+          "label": "Você paga"
+        },
+        "out_min": {
+          "label": "Mínimo a receber"
+        },
+        "user": {
+          "label": "Conta"
+        },
+        "fee_fraction": {
+          "label": "Taxa"
+        }
+      }
+    }
+  }
+}

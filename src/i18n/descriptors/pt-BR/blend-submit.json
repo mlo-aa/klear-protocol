@@ -1,0 +1,63 @@
+{
+  "$locale": "pt-BR",
+  "$status": "proposal-not-in-draft; copy: provisional",
+  "descriptorSha256": "cf536be964446448e184ebc7986648c760498fd5ac386242a4a08e6aa1084071",
+  "functions": {
+    "submit": {
+      "intent": "Atualizar posição de empréstimo",
+      "fields": {
+        "requests.0.request_type": {
+          "label": "Ação 1",
+          "phrases": {
+            "0": "Depositar",
+            "1": "Sacar",
+            "2": "Depositar garantia",
+            "3": "Sacar garantia",
+            "4": "Tomar emprestado",
+            "5": "Pagar dívida"
+          }
+        },
+        "requests.0.amount": {
+          "label": "Valor 1"
+        },
+        "requests.1.request_type": {
+          "label": "Ação 2",
+          "phrases": {
+            "0": "Depositar",
+            "1": "Sacar",
+            "2": "Depositar garantia",
+            "3": "Sacar garantia",
+            "4": "Tomar emprestado",
+            "5": "Pagar dívida"
+          }
+        },
+        "requests.1.amount": {
+          "label": "Valor 2"
+        },
+        "requests.2.request_type": {
+          "label": "Ação 3",
+          "phrases": {
+            "0": "Depositar",
+            "1": "Sacar",
+            "2": "Depositar garantia",
+            "3": "Sacar garantia",
+            "4": "Tomar emprestado",
+            "5": "Pagar dívida"
+          }
+        },
+        "requests.2.amount": {
+          "label": "Valor 3"
+        },
+        "from": {
+          "label": "Conta"
+        },
+        "spender": {
+          "label": "Paga de"
+        },
+        "to": {
+          "label": "Envia para"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$locale": "pt-BR",
+  "$status": "proposal-not-in-draft; copy: provisional",
+  "descriptorSha256": "14fa8ea051835ea38b5a792e7286fdc25d9319be34831986adea6dfb8c41ecb4",
+  "functions": {
+    "plant": {
+      "intent": "Colocar tokens em staking",
+      "fields": {
+        "amount": {
+          "label": "Valor"
+        },
+        "farmer": {
+          "label": "Conta participante"
+        }
+      }
+    }
+  }
+}

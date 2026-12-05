@@ -1,0 +1,24 @@
+{
+  "$locale": "es",
+  "$status": "proposal-not-in-draft; copy: provisional",
+  "descriptorSha256": "f36016d1771ab9a02971a3aafbc549ed053192766997a59a5b6eb4e7f776e3e2",
+  "functions": {
+    "swap_chained": {
+      "intent": "Intercambiar tokens",
+      "fields": {
+        "in_amount": {
+          "label": "Pagás"
+        },
+        "out_min": {
+          "label": "Mínimo a recibir"
+        },
+        "user": {
+          "label": "Cuenta"
+        },
+        "fee_fraction": {
+          "label": "Comisión"
+        }
+      }
+    }
+  }
+}
