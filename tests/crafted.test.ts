@@ -116,7 +116,7 @@ describe("descriptor documents (§1, Appendix A)", () => {
 
   it("the descriptors the viewer uses match the Appendix A schema", async () => {
     const { default: Ajv } = await import("ajv/dist/2020");
-    const { default: schema } = await import("../src/engine/descriptor.schema.json");
+    const { default: schema } = await import("../third_party/sep-appendix-a/descriptor.schema.json");
     const validate = new Ajv({ strict: false }).compile(schema);
     const { DEFAULT_DESCRIPTORS } = await import("../src/context/fixtures");
     for (const path of DEFAULT_DESCRIPTORS) expect(validate(JSON.parse(vendorText(path))), path).toBe(true);

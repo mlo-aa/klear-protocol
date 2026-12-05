@@ -28,6 +28,12 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Esquema del Appendix A del borrador SEP (licencia por verificar)
+
+`third_party/sep-appendix-a/descriptor.schema.json` viene del borrador (`b9142bc`). Se decidió separarlo, no reescribirlo, y excluirlo de la licencia Apache-2.0 del repositorio. Ver `third_party/sep-appendix-a/LICENCIA-POR-VERIFICAR.md`.
+
+Las etiquetas en inglés de las llamadas a Stellar Asset Contracts (§5.3), en `src/engine/sac.ts` y `src/i18n/locales/en.json`, también reproducen cadenas cortas del borrador.
+
 ## Dependencias Apache-2.0
 
 - `@stellar/stellar-sdk` 17.5.0. Texto: `node_modules/@stellar/stellar-sdk/LICENSE`.

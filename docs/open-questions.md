@@ -2,7 +2,7 @@
 
 ## Para Emilio
 
-1. Resuelto: el código propio es Apache-2.0 (`LICENSE`). El material de KHADEVS sigue siendo MIT (`THIRD_PARTY_NOTICES.md`). El esquema del Appendix A viene del borrador, cuya licencia no está verificada: Apache-2.0 no lo cubre.
+1. Resuelto: el código propio es Apache-2.0 (`LICENSE`). El material de KHADEVS sigue siendo MIT (`THIRD_PARTY_NOTICES.md`). El esquema del Appendix A se movió a `third_party/sep-appendix-a/`, marcado "licencia por verificar" y excluido de Apache-2.0. No se reescribió porque ya se había leído el original y una reescritura no sería independiente. Pendiente: verificar la licencia del borrador antes de hacer público el repositorio (el historial de git conserva el archivo en su ruta anterior). Las cadenas cortas del §5.3 en `sac.ts` y `en.json` siguen en su sitio.
 2. Los estados son "Con descripción" / "Sin descripción — vista técnica" (provisional, falta validarlo con usuarios). Reemplazan a "Descrito" / "No verificado" del brief: "Verificado" prometería algo que el visor no comprueba.
 3. Formato de números en español: se usa `es-CR` (agrupa con espacio, coma decimal: `1 250,5`). `es-419` usa punto decimal, contra lo pedido en el brief.
 4. Claves de traducción: ¿por nombre de función (`sac.transfer.*`) o esperar identificadores de intención?

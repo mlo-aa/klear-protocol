@@ -1,4 +1,5 @@
-# Clear signing Stellar — prototipo de validación
+<!-- copy: provisional -->
+# Klear Protocol — prototipo de validación
 
 Un visor web local: pegás un XDR en base64 y te muestra, en español, portugués (BR) o inglés, qué se está por autorizar. Sigue el borrador del SEP *Contract Display Descriptors* en el commit fijado en [docs/draft-version.md](docs/draft-version.md).
 
@@ -33,4 +34,4 @@ No firma nada, no maneja claves ni passkeys, no se conecta a wallets ni a ningun
 | `fixtures/crafted` | Casos propios |
 | `tests` | Casos, procedencia de cada valor, i18n |
 
-Decisiones y dudas pendientes: [docs/open-questions.md](docs/open-questions.md). Licencia del código propio: Apache-2.0 ([LICENSE](LICENSE)). Licencias de terceros: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Decisiones y dudas pendientes: [docs/open-questions.md](docs/open-questions.md). Licencia del código propio: Apache-2.0 ([LICENSE](LICENSE)), que **no** cubre [third_party/sep-appendix-a](third_party/sep-appendix-a/LICENCIA-POR-VERIFICAR.md) (licencia por verificar). Licencias de terceros: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
