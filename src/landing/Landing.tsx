@@ -6,6 +6,7 @@ import card800 from "../../design/landing/images/card-glass-800.webp";
 import card1152 from "../../design/landing/images/card-glass-1152.webp";
 import hero800 from "../../design/landing/images/hero-glass-800.webp";
 import hero1600 from "../../design/landing/images/hero-glass-1600.webp";
+import testCount from "../generated/test-count.json";
 import { KlearLogo } from "../components/KlearLogo";
 import type { SiteLang } from "../i18n/site";
 import { Footer, GitHubButton, Nav, TryViewer } from "../site/Chrome";
@@ -118,7 +119,7 @@ function LandingPage() {
     { label: stats.license, value: "Apache-2.0", text: stats.licenseText },
     { label: stats.network, value: stats.networkValue, text: stats.networkText },
     { label: stats.languages, value: "3", text: stats.languagesText, count: true },
-    { label: stats.tests, value: "170", text: stats.testsText, count: true },
+    { label: stats.tests, value: String(testCount.tests), text: stats.testsText, count: true },
   ];
   const root = useRef<HTMLDivElement>(null);
 

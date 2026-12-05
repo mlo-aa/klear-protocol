@@ -11,7 +11,7 @@ Requiere Node 22.12 o superior.
 npm install
 npm run dev      # landing en http://localhost:5173/es (o /en), docs en /es/docs y visor en /es/app; funciona sin internet después de instalar
 npm test
-npm run build    # chequeo de tipos, la web y la librería (dist-lib/)
+npm run build    # tests (de ahí sale el número de la landing), tipos, la web y la librería (dist-lib/)
 npm run test:lib # compila la librería y la prueba en Node, importándola por su nombre
 npm run demo     # wallet de ejemplo (firma simulada) en http://127.0.0.1:5174
 ```
