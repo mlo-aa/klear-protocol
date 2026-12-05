@@ -8,9 +8,14 @@
     "node": ">=22.12.0"
   },
   "scripts": {
+    "count-tests": "node scripts/count-tests.mjs",
+    "predev": "node scripts/count-tests.mjs --if-missing",
     "dev": "vite",
+    "prebuild": "node scripts/count-tests.mjs",
     "build": "tsc --noEmit && vite build && node scripts/smoke-web.mjs && npm run build:lib",
+    "pretypecheck": "node scripts/count-tests.mjs --if-missing",
     "typecheck": "tsc --noEmit",
+    "pretest": "node scripts/count-tests.mjs --if-missing",
     "test": "vitest run",
     "build:lib": "vite build --config vite.lib.config.ts && tsc -p tsconfig.lib.json && node scripts/fix-dts.mjs",
     "prepare": "npm run build:lib",
