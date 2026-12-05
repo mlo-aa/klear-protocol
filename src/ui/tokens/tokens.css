@@ -15,8 +15,6 @@
   --color-surface: var(--surface);
   --color-text: var(--text);
   --color-border: var(--border);
-  --color-raw-bg: var(--mineral-sand);
-  --color-raw-text: var(--obsidian);
   --color-warning-bg: var(--mineral-sand);
   --color-warning-text: var(--obsidian);
 
@@ -47,6 +45,8 @@
   --color-accent: var(--petrol-slate);
   --color-described-bg: var(--glacier-sage);
   --color-described-text: var(--obsidian);
+  --color-raw-bg: var(--frost);
+  --color-raw-text: var(--petrol-slate);
   --badge-border: transparent;
   --logo-back: #b8c9c7;
   --logo-mid: #607a82;
@@ -64,6 +64,8 @@
     --color-accent: var(--glacier-sage);
     --color-described-bg: var(--petrol-slate);
     --color-described-text: var(--mist);
+    --color-raw-bg: var(--deep-mineral);
+    --color-raw-text: var(--glacier-sage);
     --badge-border: var(--border);
     --logo-back: #30464d;
     --logo-mid: #607a82;
@@ -81,6 +83,8 @@
   --color-accent: var(--glacier-sage);
   --color-described-bg: var(--petrol-slate);
   --color-described-text: var(--mist);
+  --color-raw-bg: var(--deep-mineral);
+  --color-raw-text: var(--glacier-sage);
   --badge-border: var(--border);
   --logo-back: #30464d;
   --logo-mid: #607a82;
