@@ -25,9 +25,18 @@ const Rows = ({ lines }: { lines: Line[] }) => (
   </dl>
 );
 
+// DESIGN: Emilio — a document or </>. Never a shield or a check: nothing is certified.
+const BADGE_ICON = {
+  described: "M4 1.5h5.5L13 5v9.5H4zM9.5 1.5V5H13M6 8h5M6 11h5",
+  raw: "M5 4 1.5 8 5 12M11 4l3.5 4L11 12M9.5 2.5l-3 11",
+};
+
 export function StatusBadge({ card }: { card: CardView }) {
   return (
     <p className={`badge badge-${card.state}`}>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <path d={BADGE_ICON[card.state]} />
+      </svg>
       <T atom={card.badge} />
     </p>
   );

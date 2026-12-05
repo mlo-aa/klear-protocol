@@ -34,6 +34,10 @@ SOFTWARE.
 
 Las etiquetas en inglés de las llamadas a Stellar Asset Contracts (§5.3), en `src/engine/sac.ts` y `src/i18n/locales/en.json`, también reproducen cadenas cortas del borrador.
 
+## Fuentes (SIL Open Font License 1.1)
+
+Space Grotesk e IBM Plex Mono, vía `@fontsource` 5.3.0, servidas desde el propio sitio. Texto y copyright: `node_modules/@fontsource/*/LICENSE`. Se debe incluir al redistribuir una compilación.
+
 ## Dependencias Apache-2.0
 
 - `@stellar/stellar-sdk` 17.5.0. Texto: `node_modules/@stellar/stellar-sdk/LICENSE`.
