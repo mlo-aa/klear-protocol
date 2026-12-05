@@ -1,0 +1,15 @@
+{
+  "title": "¿Qué estás por autorizar?",
+  "subtitle": "Prototipo de validación. No firma nada, no envía nada y no se conecta a ninguna red.",
+  "input": "Pegá un XDR en base64: transacción, entrada de autorización o preimagen",
+  "network": "Red",
+  "language": "Idioma",
+  "example": "Cargar un caso",
+  "none": "— ninguno —",
+  "part": "Parte del caso",
+  "real": "Transacción real de mainnet",
+  "invalid": "No se pudo leer: no es un XDR de transacción, de autorización ni una preimagen admitida.",
+  "failed": "No se pudo interpretar este XDR.",
+  "rawData": "Ver datos crudos",
+  "ignored": "Descripciones ignoradas por inválidas"
+}

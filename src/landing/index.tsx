@@ -4,14 +4,15 @@ import { createRoot } from "react-dom/client";
 import "../../design/texture/klear-atmosphere.css";
 import "../../design/landing/landing.css";
 import "./landing.css";
+import type { SiteLang } from "../i18n/site";
 import { Landing } from "./Landing";
 
-document.documentElement.classList.add("js");
-document.body.classList.add("landing-body");
-document.title = "Klear — Sabé qué firmás"; // copy: provisional
-
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <Landing />
-  </StrictMode>,
-);
+export function mount(lang: SiteLang) {
+  document.documentElement.classList.add("js");
+  document.body.classList.add("landing-body");
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <Landing lang={lang} />
+    </StrictMode>,
+  );
+}
