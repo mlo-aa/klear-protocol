@@ -1,0 +1,6 @@
+<svg width="61.45" height="44.91" viewBox="1.08 9.34 61.45 44.91" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Para SVG en línea (no <img>): colores desde variables CSS --logo-back/--logo-mid/--logo-front -->
+<path d="M27.9664 9.34448L2.95804 21.8487L1.34459 23.5966L1.07568 50.4873L27.9664 36.7731V9.34448Z" fill="var(--logo-back, #B8C9C7)"/>
+<path d="M45.2438 11.2268L20.2354 23.731L18.6219 25.4789L18.353 52.3697L45.2438 38.6554V11.2268Z" fill="var(--logo-mid, #607A82)"/>
+<path d="M62.5211 13.1091L37.5127 25.6133L35.8993 27.3612L35.6304 54.252L62.5211 40.5377V13.1091Z" fill="var(--logo-front, #0B1416)"/>
+</svg>
