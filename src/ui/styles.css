@@ -13,6 +13,20 @@ main {
   margin: 0 auto;
   padding: var(--space-4);
 }
+h1,
+h2,
+h3,
+strong {
+  font-weight: 600;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  font-weight: 600;
+  font-size: var(--text-l);
+}
 h1 {
   font-size: var(--text-l);
   margin: 0;
@@ -77,26 +91,26 @@ footer,
   border-width: 2px;
 }
 .badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
   margin: 0;
   padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--badge-border);
   border-radius: var(--radius-s);
   font-size: var(--text-s);
-  font-weight: 700;
+  font-weight: 600;
+}
+.badge svg {
+  flex: none;
 }
 .badge-described {
   background: var(--color-described-bg);
   color: var(--color-described-text);
 }
-.badge-described::before {
-  content: "✓ ";
-}
 .badge-raw {
   background: var(--color-raw-bg);
   color: var(--color-raw-text);
-}
-.badge-raw::before {
-  content: "⚠ ";
 }
 .card .intent {
   font-size: var(--text-l);

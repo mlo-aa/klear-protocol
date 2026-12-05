@@ -2,6 +2,12 @@ import init from "@stellar/stellar-xdr-json";
 import wasmUrl from "@stellar/stellar-xdr-json/stellar_xdr_json_bg.wasm?url";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+// Self-hosted fonts: no request leaves the machine.
+import "@fontsource/space-grotesk/400.css";
+import "@fontsource/space-grotesk/500.css";
+import "@fontsource/space-grotesk/600.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/500.css";
 import "../ui/tokens/tokens.css";
 import "../ui/styles.css";
 

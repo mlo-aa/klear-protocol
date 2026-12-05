@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { KlearLogo } from "../components/KlearLogo";
 import { caseInputs } from "../context/cases";
 import { CRAFTED_CASE_IDS, VENDOR_CASE_IDS, caseContext, defaultContext, loadCase } from "../context/fixtures";
 import { decodeInput } from "../decode/input";
@@ -109,6 +110,11 @@ export function App() {
   return (
     <main>
       <header>
+        {/* copy: provisional */}
+        <p className="brand">
+          <KlearLogo size="small" height={28} />
+          Klear
+        </p>
         <h1>{ui.title}</h1>
         <p className="muted">{ui.subtitle}</p>
       </header>
