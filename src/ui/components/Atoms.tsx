@@ -54,6 +54,5 @@ export function IssuerTag({ atom }: { atom: Atom }) {
 export function Value({ atom }: { atom: Atom }) {
   if (atom.as === "address") return <AddressDisplay atom={atom} />;
   if (atom.as === "issuer") return <IssuerTag atom={atom} />;
-  // DESIGN: Emilio — amounts and other numbers are set in the mono face.
-  return <T atom={atom} className={atom.as === "code" || /^-?\d[\d\s.,]*%?$/.test(atom.text) ? "code" : undefined} />;
+  return <T atom={atom} />;
 }

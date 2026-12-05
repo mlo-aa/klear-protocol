@@ -2,9 +2,9 @@
 import type { AuthView, CardView, Line, OperationView, ScreenView, TreeView } from "../../view/model";
 import { T, Value } from "./Atoms";
 
-export function FieldRow({ line }: { line: Line }) {
+export function FieldRow({ line, featured }: { line: Line; featured?: boolean }) {
   return (
-    <div className="row">
+    <div className={featured ? "row amount" : "row"}>
       <dt>
         <T atom={line.label} />
       </dt>
@@ -17,10 +17,16 @@ export function FieldRow({ line }: { line: Line }) {
   );
 }
 
-const Rows = ({ lines }: { lines: Line[] }) => (
+// DESIGN: Emilio — the big amount of the mockups. Only when it is the first line and the only
+// amount: with two (pay / receive) enlarging one would rank them for the reader.
+const isAmount = (line: Line) => line.value.length > 1 && /^-?\d[\d\s.,]*$/.test(line.value[0].text);
+const featuredAmount = (card: CardView) =>
+  card.state === "described" && card.lines.length > 0 && isAmount(card.lines[0]) && card.lines.filter(isAmount).length === 1;
+
+const Rows = ({ lines, featured }: { lines: Line[]; featured?: boolean }) => (
   <dl>
     {lines.map((line, i) => (
-      <FieldRow key={i} line={line} />
+      <FieldRow key={i} line={line} featured={featured && i === 0} />
     ))}
   </dl>
 );
@@ -34,7 +40,7 @@ const BADGE_ICON = {
 export function StatusBadge({ card }: { card: CardView }) {
   return (
     <p className={`badge badge-${card.state}`}>
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3333" aria-hidden="true">
         <path d={BADGE_ICON[card.state]} />
       </svg>
       <T atom={card.badge} />
@@ -50,12 +56,12 @@ export function TxCard({ card }: { card: CardView }) {
           <T atom={card.untranslated} />
         </p>
       )}
-      <StatusBadge card={card} />
       {card.intent && (
         <h3 className="intent">
           <T atom={card.intent} />
         </h3>
       )}
+      <StatusBadge card={card} />
       {card.warnings.map((w, i) => (
         <p className="warning" key={i}>
           <T atom={w} />
@@ -77,7 +83,7 @@ export function TxCard({ card }: { card: CardView }) {
           </details>
         </div>
       )}
-      <Rows lines={card.lines} />
+      <Rows lines={card.lines} featured={featuredAmount(card)} />
       {card.omitted && (
         <p className="muted">
           <T atom={card.omitted} />

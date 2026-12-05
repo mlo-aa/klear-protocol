@@ -109,11 +109,20 @@ export function App() {
 
   return (
     <main>
+      {/* DESIGN: Emilio — decorative only */}
+      <div className="page-bg" aria-hidden="true">
+        <div className="klear-atmos klear-atmos--focus">
+          <i className="b" />
+          <i className="b" />
+          <i className="b" />
+          <i className="b" />
+        </div>
+      </div>
       <header>
         {/* copy: provisional */}
         <p className="brand">
-          <KlearLogo size="small" height={28} />
-          Klear
+          <KlearLogo />
+          Klear.
         </p>
         <h1>{ui.title}</h1>
         <p className="muted">{ui.subtitle}</p>
