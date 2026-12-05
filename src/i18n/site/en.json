@@ -1,0 +1,46 @@
+{
+  "meta": { "title": "Klear — Know what you sign", "docsTitle": "Documentation — Klear", "viewerTitle": "Klear Protocol — prototype" },
+  "nav": { "label": "Main", "home": "Klear, home", "menu": "Open menu", "how": "How it works", "wallets": "For wallets", "docs": "Docs", "github": "GitHub", "language": "Language" },
+  "cta": { "try": "Try the viewer", "github": "View on GitHub" },
+  "hero": { "tag": "CLEAR SIGNING FOR STELLAR", "title1": "Know what you sign.", "title2": "Before you sign.", "lead": "Klear turns each Stellar transaction into plain words, before you sign it." },
+  "viewer": { "brand": "Klear.", "title": "What are you about to authorize?", "network": "Stellar / Testnet" },
+  "badge": { "described": "Described", "raw": "No description — technical view" },
+  "described": {
+    "title": "Send tokens", "label": "Amount", "value": "250.00 USDC",
+    "rows": [["Network", "Stellar · Testnet"], ["Operation", "Payment"], ["Recipient", "GBX4…7K2A"], ["Fee", "0.00001 XLM"]],
+    "note": "A description matches this call. That does not guarantee the contract is honest."
+  },
+  "raw": {
+    "title": "Call a contract", "label": "Data", "value": "No description",
+    "rows": [["Network", "Stellar · Testnet"], ["Function", "transfer"], ["Contract", "CDLZ…YSC5"], ["Arguments", "3 (see original data)"]],
+    "note": "There is no description for this call. You are seeing the original data: check it carefully before signing."
+  },
+  "problem": {
+    "tag": "THE PROBLEM", "title1": "Wallets show you XDR.", "title2": "People sign blind.",
+    "body": "Right before signing, most wallets show you an encoded string. Nobody can read it, so people sign on trust.",
+    "today": "TODAY", "todayHint": "What the wallet shows", "verdictTitle": "An encoded string.", "verdictText": "No amount, no recipient, no contract in sight.",
+    "withKlear": "WITH KLEAR", "withKlearHint": "The same transaction, in words"
+  },
+  "how": {
+    "tag": "HOW IT WORKS", "title1": "From XDR to words.", "title2": "In three steps.", "body": "Nothing to install: paste, read, and decide whether to sign.",
+    "step1Title": "Paste the transaction", "step1Text": "Copy the XDR from your wallet or dApp and paste it into the viewer.",
+    "imageAlt": "Stacked glass plates going from blurry to sharp",
+    "step2Title": "Klear translates it", "step2Text": "It reads the operation and tells you in words what you are doing, how much, and to whom.",
+    "step3Title": "It tells you when it can’t", "step3Text": "If there is no description, it says so and shows you the original data. No guessing."
+  },
+  "product": {
+    "tag": "PRODUCT", "title1": "The viewer, as it is.", "title2": "What you sign, made clear.", "url": "klear · viewer",
+    "legendDescribed": "A description matches the call.", "legendRaw": "No description: you see the original data, unvarnished."
+  },
+  "wallets": {
+    "tag": "FOR WALLETS", "title1": "Build it into your wallet.", "title2": "Open, and offline.",
+    "body": "Your wallet hands Klear the XDR and gets back a description ready to show, or a clear note that there isn’t one. It runs on the device."
+  },
+  "stats": {
+    "license": "LICENSE", "licenseText": "Open source", "network": "NETWORK", "networkValue": "Offline", "networkText": "Makes no network calls",
+    "languages": "LANGUAGES", "languagesText": "es · pt-BR · en", "tests": "TESTS", "testsText": "Automated tests"
+  },
+  "closing": { "title1": "Know what you sign.", "title2": "Try it now.", "lead": "Paste a Stellar transaction and see what it says." },
+  "footer": { "license": "OPEN SOURCE · APACHE-2.0" },
+  "docs": { "sections": "Sections", "copy": "Copy", "copied": "Copied", "demoTitle": "Live demo", "demoNote": "A real mainnet transaction, read in your browser. Nothing is signed or sent.", "loading": "Loading…", "field": "Types and fields, taken from the code" }
+}

@@ -1,33 +1,19 @@
-// The landing page ("/"). Markup and copy from design/landing/reference and SPEC §7.
-// All copy here is provisional. The viewers drawn on this page are static pictures with
+// The landing page ("/es", "/en"). Markup from design/landing/reference and SPEC §7; the copy
+// is in src/i18n/site, all provisional. The viewers drawn on this page are static pictures with
 // sample data: nothing on it is decoded. copy: provisional
-import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef } from "react";
 import card800 from "../../design/landing/images/card-glass-800.webp";
 import card1152 from "../../design/landing/images/card-glass-1152.webp";
 import hero800 from "../../design/landing/images/hero-glass-800.webp";
 import hero1600 from "../../design/landing/images/hero-glass-1600.webp";
 import { KlearLogo } from "../components/KlearLogo";
+import type { SiteLang } from "../i18n/site";
+import { Footer, GitHubButton, Nav, TryViewer } from "../site/Chrome";
+import { SiteProvider, useSite } from "../site/context";
 import { initMotion } from "./motion";
 import { SAMPLE_XDR } from "./xdr";
 
-const GITHUB = "https://github.com/mlo-aa/klear-protocol";
 const vars = (v: Record<string, number>) => v as CSSProperties;
-
-const TryViewer = ({ className = "" }: { className?: string }) => (
-  <a href="/app" className={`btn btn--primary ${className}`}>Probar el viewer</a>
-);
-
-const GitHubButton = ({ kind = "secondary", className = "" }: { kind?: "primary" | "secondary"; className?: string }) => (
-  <a href={GITHUB} className={`btn btn--${kind} ${className}`} rel="noopener">Ver en GitHub</a>
-);
-
-const NavLinks = ({ onClick }: { onClick?: () => void }) => (
-  <>
-    <a href="#como-funciona" onClick={onClick}>Cómo funciona</a>
-    <a href="#wallets" onClick={onClick}>Para wallets</a>
-    <a href={GITHUB} rel="noopener" onClick={onClick}>GitHub</a>
-  </>
-);
 
 const Atmosphere = ({ kind }: { kind: "through" | "focus" }) => (
   <div className={`atmos klear-atmos klear-atmos--${kind}`} aria-hidden="true">
@@ -58,42 +44,29 @@ const ClipboardIcon = () => (
   </svg>
 );
 
-const Badge = ({ raw, step }: { raw?: boolean; step?: number }) => (
-  <p className={`kv__badge kv__badge--${raw ? "raw" : "described"}${step ? " kv-step" : ""}`} style={step ? vars({ "--s": step }) : undefined}>
-    {raw ? <CodeIcon /> : <DocIcon />}
-    {raw ? "Sin descripción — vista técnica" : "Con descripción"}
-  </p>
-);
-
-type Row = [term: string, value: string, mono?: "m"];
-
-const DESCRIBED = {
-  title: "Enviar tokens",
-  label: "Monto",
-  value: "250,00 USDC",
-  rows: [["Red", "Stellar · Testnet"], ["Operación", "Pago"], ["Destinatario", "GBX4…7K2A", "m"], ["Comisión", "0,00001 XLM"]] as Row[],
-  note: "Hay una descripción que coincide con esta llamada. Eso no garantiza que el contrato sea honesto.",
-};
-const RAW = {
-  title: "Llamar a contrato",
-  label: "Datos",
-  value: "Sin descripción",
-  rows: [["Red", "Stellar · Testnet"], ["Función", "transfer"], ["Contrato", "CDLZ…YSC5", "m"], ["Argumentos", "3 (ver datos originales)"]] as Row[],
-  note: "No hay una descripción para esta llamada. Estás viendo los datos originales: revisalos con cuidado antes de firmar.",
+const Badge = ({ raw, step }: { raw?: boolean; step?: number }) => {
+  const { badge } = useSite().copy;
+  return (
+    <p className={`kv__badge kv__badge--${raw ? "raw" : "described"}${step ? " kv-step" : ""}`} style={step ? vars({ "--s": step }) : undefined}>
+      {raw ? <CodeIcon /> : <DocIcon />}
+      {raw ? badge.raw : badge.described}
+    </p>
+  );
 };
 
 /** The sample viewer. With `assemble`, each piece appears at its own point of the scroll. */
 function SampleViewer({ raw, assemble }: { raw?: boolean; assemble?: boolean }) {
-  const data = raw ? RAW : DESCRIBED;
+  const { copy } = useSite();
+  const data = raw ? copy.raw : copy.described;
   const at = (s: number, className = "") =>
     assemble ? { className: `${className} kv-step`.trim(), style: vars({ "--s": s }) } : { className: className || undefined };
   return (
     <div className="kv theme-light">
       <div {...at(0.26, "kv__top")}>
-        <p className="kv__brand"><KlearLogo height={20} />Klear.</p>
-        <span className="kv__net">Stellar / Testnet</span>
+        <p className="kv__brand"><KlearLogo height={20} />{copy.viewer.brand}</p>
+        <span className="kv__net">{copy.viewer.network}</span>
       </div>
-      <p {...at(0.32, "kv__title")}>¿Qué estás por autorizar?</p>
+      <p {...at(0.32, "kv__title")}>{copy.viewer.title}</p>
       <article {...at(0.38, raw ? "kv__card kv__card--raw" : "kv__card")}>
         <p {...at(0.42, "kv__card-title")}>{data.title}</p>
         <Badge raw={raw} step={assemble ? 0.48 : undefined} />
@@ -103,10 +76,11 @@ function SampleViewer({ raw, assemble }: { raw?: boolean; assemble?: boolean }) 
         </div>
         <hr />
         <dl>
-          {data.rows.map(([term, value, mono], i) => (
+          {data.rows.map(([term, value], i) => (
             <div key={term} {...at(0.6 + i * 0.06, "kv__row")}>
               <dt>{term}</dt>
-              <dd className={mono}>{value}</dd>
+              {/* addresses are set in the mono face */}
+              <dd className={value.includes("…") ? "m" : undefined}>{value}</dd>
             </div>
           ))}
         </dl>
@@ -129,17 +103,24 @@ function Step({ index, number, title, text, icon }: { index: number; number: str
   );
 }
 
-const STATS: { label: string; value: string; text: string; count?: boolean }[] = [
-  { label: "LICENCIA", value: "Apache-2.0", text: "Open source" },
-  { label: "RED", value: "Sin red", text: "No hace llamadas a la red" },
-  { label: "IDIOMAS", value: "3", text: "es · pt-BR · en", count: true },
-  { label: "PRUEBAS", value: "170", text: "Pruebas automatizadas", count: true },
-];
+export function Landing({ lang = "es" }: { lang?: SiteLang }) {
+  return (
+    <SiteProvider lang={lang} page="">
+      <LandingPage />
+    </SiteProvider>
+  );
+}
 
-export function Landing() {
+function LandingPage() {
+  const { copy } = useSite();
+  const { problem, how, product, wallets, stats, closing, hero } = copy;
+  const STATS: { label: string; value: string; text: string; count?: boolean }[] = [
+    { label: stats.license, value: "Apache-2.0", text: stats.licenseText },
+    { label: stats.network, value: stats.networkValue, text: stats.networkText },
+    { label: stats.languages, value: "3", text: stats.languagesText, count: true },
+    { label: stats.tests, value: "170", text: stats.testsText, count: true },
+  ];
   const root = useRef<HTMLDivElement>(null);
-  const [menu, setMenu] = useState(false);
-  const close = () => setMenu(false);
 
   useEffect(() => {
     // The page is rendered by script, so a link to an anchor has to be applied here.
@@ -147,33 +128,9 @@ export function Landing() {
     return initMotion(root.current!);
   }, []);
 
-  useEffect(() => {
-    if (!menu) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [menu]);
-
   return (
     <div className="landing theme-light" id="top" ref={root}>
-      {/* motion.ts adds classes to the nav: keep its className constant. */}
-      <nav className="nav theme-dark" aria-label="Principal">
-        <a href="/" className="lockup" aria-label="Klear, inicio">
-          <KlearLogo height={21} className="reveal-logo" />
-          <span>Klear</span>
-        </a>
-        <div className="nav__links"><NavLinks /></div>
-        <TryViewer />
-        <button className="nav__menu" type="button" aria-label="Abrir menú" aria-expanded={menu} onClick={() => setMenu(!menu)}>
-          <svg width="20" height="20" viewBox="0 0 24 24" strokeWidth="1.75" strokeLinecap="round" {...stroke}><path d="M4 8h16M4 16h16" /></svg>
-        </button>
-      </nav>
-      {menu && (
-        <div className="nav-menu theme-dark">
-          <NavLinks onClick={close} />
-          <TryViewer />
-        </div>
-      )}
+      <Nav />
 
       <header className="hero-wrap">
         <div className="hero theme-dark">
@@ -182,12 +139,12 @@ export function Landing() {
           <div className="hero__veil" aria-hidden="true" />
           <div className="hero__inner">
             <div className="hero__content">
-              <span className="tag t-label">CLEAR SIGNING PARA STELLAR</span>
+              <span className="tag t-label">{hero.tag}</span>
               <h1 className="t-display two-tone">
-                <span data-hero-line style={vars({ "--i": 0 })}>Sabé qué firmás.</span>
-                <span data-hero-line style={vars({ "--i": 1 })}>Antes de firmar.</span>
+                <span data-hero-line style={vars({ "--i": 0 })}>{hero.title1}</span>
+                <span data-hero-line style={vars({ "--i": 1 })}>{hero.title2}</span>
               </h1>
-              <p className="t-lead sub">Klear traduce cada transacción de Stellar a palabras claras, antes de la firma.</p>
+              <p className="t-lead sub">{hero.lead}</p>
               <div className="hero__ctas">
                 <TryViewer />
                 <GitHubButton />
@@ -201,29 +158,29 @@ export function Landing() {
         <section className="sec problema" id="problema" data-scrolly="problema">
           <div className="sec-head">
             <div className="sec-head__left">
-              <span className="tag t-label">EL PROBLEMA</span>
-              <Title lines={["Las wallets muestran XDR.", "La gente firma a ciegas."]} />
+              <span className="tag t-label">{problem.tag}</span>
+              <Title lines={[problem.title1, problem.title2]} />
             </div>
             <div className="sec-head__right">
-              <p className="t-body">Antes de firmar, la mayoría de las wallets te muestra una cadena codificada. Como nadie puede leerla, se firma por confianza.</p>
+              <p className="t-body">{problem.body}</p>
             </div>
           </div>
           <div className="scrolly">
             <div className="scrolly__pin">
               <div className="compare">
                 <article className="compare__card">
-                  <div className="compare__top"><span className="t-label kicker">HOY</span><span className="t-small">Lo que muestra la wallet</span></div>
+                  <div className="compare__top"><span className="t-label kicker">{problem.today}</span><span className="t-small">{problem.todayHint}</span></div>
                   <div className="xdr">
                     <div className="xdr__text" aria-hidden="true">{SAMPLE_XDR}</div>
                     <div className="xdr__scan" aria-hidden="true" />
                   </div>
                   <div className="verdict">
-                    <h3 className="t-card">Una cadena codificada.</h3>
-                    <p className="t-small">Ni monto, ni destinatario, ni contrato a la vista.</p>
+                    <h3 className="t-card">{problem.verdictTitle}</h3>
+                    <p className="t-small">{problem.verdictText}</p>
                   </div>
                 </article>
                 <article className="compare__card compare__card--klear">
-                  <div className="compare__top"><span className="t-label kicker">CON KLEAR</span><span className="t-small">La misma transacción, en palabras</span></div>
+                  <div className="compare__top"><span className="t-label kicker">{problem.withKlear}</span><span className="t-small">{problem.withKlearHint}</span></div>
                   <div className="stage theme-light"><SampleViewer assemble /></div>
                 </article>
               </div>
@@ -235,11 +192,11 @@ export function Landing() {
           <div className="grid-bg" aria-hidden="true" />
           <div className="sec-head">
             <div className="sec-head__left">
-              <span className="tag t-label">CÓMO FUNCIONA</span>
-              <Title lines={["De XDR a palabras.", "En tres pasos."]} />
+              <span className="tag t-label">{how.tag}</span>
+              <Title lines={[how.title1, how.title2]} />
             </div>
             <div className="sec-head__right">
-              <p className="t-body">Sin instalar nada: pegás, leés y decidís si firmás.</p>
+              <p className="t-body">{how.body}</p>
               <TryViewer className="btn--start" />
               <div className="como__progress" aria-hidden="true"><i /><i /><i /></div>
             </div>
@@ -247,18 +204,18 @@ export function Landing() {
           <div className="scrolly">
             <div className="scrolly__pin">
               <div className="steps">
-                <Step index={0} number="01." icon={<ClipboardIcon />} title="Pegás la transacción" text="Copiás el XDR desde tu wallet o dApp y lo pegás en el viewer." />
+                <Step index={0} number="01." icon={<ClipboardIcon />} title={how.step1Title} text={how.step1Text} />
                 <article className="step step--feat tilt" data-step={1}>
                   <div className="step__img">
-                    <img src={card800} srcSet={`${card800} 800w, ${card1152} 1152w`} sizes="456px" width="456" height="280" alt="Placas de vidrio apiladas que pasan de difusas a nítidas" loading="lazy" decoding="async" />
+                    <img src={card800} srcSet={`${card800} 800w, ${card1152} 1152w`} sizes="456px" width="456" height="280" alt={how.imageAlt} loading="lazy" decoding="async" />
                   </div>
                   <div className="step__body">
                     <div className="step__row"><span className="icon-chip"><DocIcon /></span><span className="t-label">02.</span></div>
-                    <h3 className="t-h2-m">Klear la traduce</h3>
-                    <p className="t-body">Lee la operación y te la muestra en palabras: qué hacés, cuánto y a quién.</p>
+                    <h3 className="t-h2-m">{how.step2Title}</h3>
+                    <p className="t-body">{how.step2Text}</p>
                   </div>
                 </article>
-                <Step index={2} number="03." icon={<CodeIcon />} title="Te avisa cuando no puede describirla" text="Si no hay descripción, lo dice y te muestra los datos originales. No adivina." />
+                <Step index={2} number="03." icon={<CodeIcon />} title={how.step3Title} text={how.step3Text} />
               </div>
             </div>
           </div>
@@ -268,13 +225,13 @@ export function Landing() {
           <section className="producto theme-dark">
             <Atmosphere kind="focus" />
             <div className="sec-head sec-head--center">
-              <span className="tag t-label">PRODUCTO</span>
-              <Title lines={["El viewer, tal cual.", "Lo que firmás, en claro."]} />
+              <span className="tag t-label">{product.tag}</span>
+              <Title lines={[product.title1, product.title2]} />
             </div>
             <div className="laptop" data-reveal>
               <div className="laptop__lid">
                 <div className="laptop__screen">
-                  <div className="laptop__bar"><i /><i /><i /><div className="laptop__url"><span className="t-label">klear · viewer</span></div></div>
+                  <div className="laptop__bar"><i /><i /><i /><div className="laptop__url"><span className="t-label">{product.url}</span></div></div>
                   <div className="laptop__stage">
                     <SampleViewer />
                     <SampleViewer raw />
@@ -284,8 +241,8 @@ export function Landing() {
               <div className="laptop__base" aria-hidden="true" />
             </div>
             <div className="legend">
-              <div className="legend__item"><Badge /><p className="t-small">Hay una descripción que coincide con la llamada.</p></div>
-              <div className="legend__item"><Badge raw /><p className="t-small">No hay descripción: ves los datos originales, sin adornos.</p></div>
+              <div className="legend__item"><Badge /><p className="t-small">{product.legendDescribed}</p></div>
+              <div className="legend__item"><Badge raw /><p className="t-small">{product.legendRaw}</p></div>
             </div>
           </section>
         </div>
@@ -293,11 +250,11 @@ export function Landing() {
         <section className="sec wallets" id="wallets">
           <div className="sec-head">
             <div className="sec-head__left">
-              <span className="tag t-label">PARA WALLETS</span>
-              <Title lines={["Integralo en tu wallet.", "Abierto y sin red."]} />
+              <span className="tag t-label">{wallets.tag}</span>
+              <Title lines={[wallets.title1, wallets.title2]} />
             </div>
             <div className="sec-head__right">
-              <p className="t-body">Tu wallet le pasa el XDR a Klear y recibe una descripción lista para mostrar, o el aviso de que no la hay. Corre en el dispositivo.</p>
+              <p className="t-body">{wallets.body}</p>
               <GitHubButton kind="primary" className="btn--start" />
             </div>
           </div>
@@ -317,8 +274,8 @@ export function Landing() {
         <div className="end-wrap">
           <section className="cierre theme-dark">
             <Atmosphere kind="through" />
-            <Title size="t-display" lines={["Sabé qué firmás.", "Probalo ahora."]} />
-            <p className="t-lead sub">Pegá una transacción de Stellar y mirá qué dice.</p>
+            <Title size="t-display" lines={[closing.title1, closing.title2]} />
+            <p className="t-lead sub">{closing.lead}</p>
             <div className="cierre__ctas">
               <TryViewer />
               <GitHubButton />
@@ -327,11 +284,7 @@ export function Landing() {
         </div>
       </main>
 
-      <footer className="footer">
-        <a href="/" className="lockup" aria-label="Klear, inicio"><KlearLogo height={21} /><span>Klear</span></a>
-        <div className="footer__links"><NavLinks /></div>
-        <span className="t-label">OPEN SOURCE · APACHE-2.0</span>
-      </footer>
+      <Footer />
     </div>
   );
 }

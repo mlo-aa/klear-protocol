@@ -7,7 +7,16 @@
 
 ## Español
 
+### Introducción
+
 Klear lee un XDR y devuelve qué se está por autorizar, para mostrarlo **antes** de firmar. No firma, no maneja claves, no se conecta a wallets ni a ninguna red. Es un prototipo: *una lectura* de un borrador de SEP que todavía cambia, no una implementación de referencia.
+
+### Cómo funciona
+
+1. **Decodifica** el XDR a XDR-JSON, en tu dispositivo.
+2. **Busca** qué sabe de cada contrato en su estado congelado (y en lo que le pases por `context`).
+3. **Comprueba** que haya una descripción que coincida con la llamada y sus valores.
+4. **Devuelve** una tarjeta por cada operación y autorización: descrita, o con los datos originales.
 
 ### Instalación
 
@@ -19,7 +28,7 @@ npm install git+https://github.com/mlo-aa/klear-protocol.git#main
 
 La instalación compila la librería (script `prepare`). Requisitos: Node 22.12 o superior para compilar y para usarla en Node; el paquete es solo ESM. React es opcional (peer dependency, `^18.3` o `^19`; probado con 19).
 
-### Motor sin interfaz
+### Motor (describe/init)
 
 ```ts
 import { describe, init, KlearError } from "klear-protocol";
@@ -55,7 +64,23 @@ Si dibujás tu propia interfaz, mostrá **todo** esto:
 
 Los textos que vienen del XDR o de un descriptor no son confiables: insertalos como texto, nunca como HTML.
 
-### Componente React
+#### Agregar tu propio contexto
+
+```ts
+await describe(xdr, {
+  network: "testnet",
+  lang: "es",
+  context: {
+    contracts: { "C…": { kind: "wasm", wasmHash: "…", spec: { contractspecv0: "…" } } },
+    tokens: { "C…": { decimals: 7, symbol: "ABC", source: "contract" } },
+    descriptors: [{ name: "mi-descriptor.json", json: textoTalCual }],
+  },
+});
+```
+
+Tiene prioridad sobre el estado incluido. Solo pasá datos en los que tu wallet confía. Revisá `result.ignoredDescriptors`.
+
+### Componente React (KlearView)
 
 ```tsx
 import { KlearView } from "klear-protocol/react";
@@ -74,9 +99,9 @@ import "klear-protocol/styles.css";
 - Habilitá "Firmar" recién con `onResult`, y volvé a deshabilitarlo cuando cambie `xdr`.
 - El CSS está limitado a `.klear`. No incluye fuentes: usa Space Grotesk e IBM Plex Mono si tu app las carga, y si no, las del sistema.
 
-Hay un ejemplo completo en [`examples/wallet-demo`](https://github.com/mlo-aa/klear-protocol/tree/main/examples/wallet-demo): `npm run demo` dentro del repositorio. La firma es simulada.
+<!-- docs:demo -->
 
-### El wasm y los empaquetadores
+#### El wasm y los empaquetadores
 
 El wasm de `stellar-xdr-json` viaja con la librería y se carga desde tu propio sitio; no hay pedidos a terceros. Con Vite, agregá esto para que el servidor de desarrollo no separe el código de su wasm:
 
@@ -86,27 +111,26 @@ optimizeDeps: { exclude: ["klear-protocol", "@stellar/stellar-xdr-json"], includ
 
 Si servís el wasm desde otra ruta: `await init({ wasmUrl: "/assets/klear_xdr.wasm" })` (el archivo se exporta como `klear-protocol/klear_xdr.wasm`). Probado con Vite y con Node; otros empaquetadores no se probaron.
 
-### Qué significa "Sin descripción"
+### Estados
+
+| Estado | Texto en pantalla | `card.state` |
+| --- | --- | --- |
+| Descrita | "Con descripción" | `"described"` |
+| Sin descripción | "Sin descripción — vista técnica" | `"raw"` |
 
 Klear no tiene una descripción que coincida con esa llamada y pase las comprobaciones: contrato desconocido, sin descriptor, descriptor que no corresponde, datos que no cuadran, u operaciones clásicas. La tarjeta muestra solo los datos originales.
 
 **No** significa que sea malicioso, y "Con descripción" **no** significa que sea seguro: solo dice que hay una descripción que coincide. No dice nada sobre la honestidad del contrato ni de quien escribió el descriptor. Tu wallet decide qué hacer con una tarjeta `"raw"`; lo prudente es que la persona la vea antes de firmar.
 
-### Agregar tu propio contexto
+### Referencia de tipos (KlearResult)
 
-```ts
-await describe(xdr, {
-  network: "testnet",
-  lang: "es",
-  context: {
-    contracts: { "C…": { kind: "wasm", wasmHash: "…", spec: { contractspecv0: "…" } } },
-    tokens: { "C…": { decimals: 7, symbol: "ABC", source: "contract" } },
-    descriptors: [{ name: "mi-descriptor.json", json: textoTalCual }],
-  },
-});
-```
+Los tipos públicos están en [`src/lib/types.ts`](https://github.com/mlo-aa/klear-protocol/blob/main/src/lib/types.ts).
 
-Tiene prioridad sobre el estado incluido. Solo pasá datos en los que tu wallet confía. Revisá `result.ignoredDescriptors`.
+<!-- docs:types -->
+
+### Ejemplo de wallet
+
+Hay un ejemplo completo en [`examples/wallet-demo`](https://github.com/mlo-aa/klear-protocol/tree/main/examples/wallet-demo): `npm run demo` dentro del repositorio. La firma es simulada.
 
 ### Límites actuales
 
@@ -116,11 +140,24 @@ Tiene prioridad sobre el estado incluido. Solo pasá datos en los que tu wallet 
 - El peso es considerable: wasm de unos 3,6 MB (0,75 MB con gzip) más `@stellar/stellar-sdk`.
 - Textos en español y portugués provisionales, sin validar con usuarios. La API es 0.x y puede cambiar.
 
+### Licencia
+
+El código propio es Apache-2.0. Esa licencia **no** cubre el esquema del Appendix A del borrador, que está por verificar. Los avisos de terceros están en [`THIRD_PARTY_NOTICES.md`](https://github.com/mlo-aa/klear-protocol/blob/main/THIRD_PARTY_NOTICES.md).
+
 ---
 
 ## English
 
+### Introduction
+
 Klear reads an XDR and returns what is about to be authorized, so you can show it **before** signing. It does not sign, handle keys, or connect to wallets or any network. It is a prototype: *one reading* of a draft SEP that is still changing, not a reference implementation.
+
+### How it works
+
+1. It **decodes** the XDR to XDR-JSON, on your device.
+2. It **looks up** what it knows about each contract in its frozen state (and in what you pass in `context`).
+3. It **checks** that a description matches the call and its values.
+4. It **returns** one card per operation and authorization: described, or with the original data.
 
 ### Install
 
@@ -132,7 +169,7 @@ npm install git+https://github.com/mlo-aa/klear-protocol.git#main
 
 Installing builds the library (`prepare` script). Requires Node 22.12+ to build and to run it in Node; the package is ESM only. React is optional (peer dependency, `^18.3` or `^19`; tested with 19).
 
-### Engine without UI
+### Engine (describe/init)
 
 ```ts
 import { describe, init, KlearError } from "klear-protocol";
@@ -168,7 +205,23 @@ If you draw your own UI, show **all** of this:
 
 Text coming from the XDR or from a descriptor is untrusted: insert it as text, never as HTML.
 
-### React component
+#### Adding your own context
+
+```ts
+await describe(xdr, {
+  network: "testnet",
+  lang: "en",
+  context: {
+    contracts: { "C…": { kind: "wasm", wasmHash: "…", spec: { contractspecv0: "…" } } },
+    tokens: { "C…": { decimals: 7, symbol: "ABC", source: "contract" } },
+    descriptors: [{ name: "my-descriptor.json", json: exactText }],
+  },
+});
+```
+
+It takes priority over the bundled state. Only pass data your wallet trusts. Check `result.ignoredDescriptors`.
+
+### React component (KlearView)
 
 ```tsx
 import { KlearView } from "klear-protocol/react";
@@ -187,9 +240,9 @@ import "klear-protocol/styles.css";
 - Enable "Sign" only after `onResult`, and disable it again when `xdr` changes.
 - The CSS is scoped to `.klear`. No fonts are included: it uses Space Grotesk and IBM Plex Mono if your app loads them, system fonts otherwise.
 
-A full example lives in [`examples/wallet-demo`](https://github.com/mlo-aa/klear-protocol/tree/main/examples/wallet-demo): run `npm run demo` inside the repository. Signing is simulated.
+<!-- docs:demo -->
 
-### The wasm and bundlers
+#### The wasm and bundlers
 
 The `stellar-xdr-json` wasm ships with the library and loads from your own site; there are no third-party requests. With Vite, add this so the dev server does not separate the code from its wasm:
 
@@ -199,27 +252,26 @@ optimizeDeps: { exclude: ["klear-protocol", "@stellar/stellar-xdr-json"], includ
 
 To serve the wasm from elsewhere: `await init({ wasmUrl: "/assets/klear_xdr.wasm" })` (the file is exported as `klear-protocol/klear_xdr.wasm`). Tested with Vite and Node; other bundlers have not been tried.
 
-### What "No description" means
+### States
+
+| State | On screen | `card.state` |
+| --- | --- | --- |
+| Described | "Described" | `"described"` |
+| No description | "No description — technical view" | `"raw"` |
 
 Klear has no description that matches that call and passes its checks: unknown contract, no descriptor, a descriptor that does not apply, inconsistent data, or classic operations. The card shows only the original data.
 
 It does **not** mean the call is malicious, and "Described" does **not** mean it is safe: it only says a matching description exists. It says nothing about the honesty of the contract or of the descriptor's author. Your wallet decides what to do with a `"raw"` card; the prudent choice is to make sure the person sees it before signing.
 
-### Adding your own context
+### Type reference (KlearResult)
 
-```ts
-await describe(xdr, {
-  network: "testnet",
-  lang: "en",
-  context: {
-    contracts: { "C…": { kind: "wasm", wasmHash: "…", spec: { contractspecv0: "…" } } },
-    tokens: { "C…": { decimals: 7, symbol: "ABC", source: "contract" } },
-    descriptors: [{ name: "my-descriptor.json", json: exactText }],
-  },
-});
-```
+The public types live in [`src/lib/types.ts`](https://github.com/mlo-aa/klear-protocol/blob/main/src/lib/types.ts).
 
-It takes priority over the bundled state. Only pass data your wallet trusts. Check `result.ignoredDescriptors`.
+<!-- docs:types -->
+
+### Wallet example
+
+A full example lives in [`examples/wallet-demo`](https://github.com/mlo-aa/klear-protocol/tree/main/examples/wallet-demo): run `npm run demo` inside the repository. Signing is simulated.
 
 ### Current limits
 
@@ -228,3 +280,7 @@ It takes priority over the bundled state. Only pass data your wallet trusts. Che
 - No online mode and no simulation: no effects or balance changes are shown.
 - It is heavy: about 3.6 MB of wasm (0.75 MB gzipped) plus `@stellar/stellar-sdk`.
 - Spanish and Portuguese copy is provisional and not user-tested. The API is 0.x and may change.
+
+### License
+
+The project’s own code is Apache-2.0. That license does **not** cover the draft’s Appendix A schema, whose license is still to be verified. Third-party notices are in [`THIRD_PARTY_NOTICES.md`](https://github.com/mlo-aa/klear-protocol/blob/main/THIRD_PARTY_NOTICES.md).

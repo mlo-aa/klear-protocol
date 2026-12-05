@@ -1,0 +1,15 @@
+{
+  "title": "What are you about to authorize?",
+  "subtitle": "Validation prototype. It signs nothing, sends nothing and connects to no network.",
+  "input": "Paste a base64 XDR: transaction, authorization entry or preimage",
+  "network": "Network",
+  "language": "Language",
+  "example": "Load a case",
+  "none": "— none —",
+  "part": "Part of the case",
+  "real": "Real mainnet transaction",
+  "invalid": "Could not read this: not a transaction, authorization entry or supported preimage XDR.",
+  "failed": "This XDR could not be interpreted.",
+  "rawData": "Show raw data",
+  "ignored": "Descriptions ignored as invalid"
+}

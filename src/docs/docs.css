@@ -1,0 +1,37 @@
+/* The docs page: the landing's tokens, type and nav, with a sidebar. */
+.docs__layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 64px; max-width: 1120px; margin: 0 auto; padding: 120px 32px 96px; }
+.docs__side { position: sticky; top: 96px; align-self: start; display: flex; flex-direction: column; gap: 16px; max-height: calc(100vh - 120px); overflow: auto; }
+.docs__side .t-label { text-transform: uppercase; color: var(--color-muted); }
+.docs__side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font: 400 14px/20px var(--font-body); }
+.docs__side a { display: block; padding: 7px 12px; border-radius: 10px; }
+.docs__side a:hover { background: rgba(11,20,22,.07); }
+.docs__main { min-width: 0; font: 400 16px/26px var(--font-body); }
+.docs__main section { padding-bottom: 56px; }
+.docs__main h1 { font: 400 44px/48px var(--font-body); letter-spacing: -0.035em; margin: 0 0 24px; }
+.docs__main h2 { font: 400 32px/38px var(--font-body); letter-spacing: -0.03em; margin: 0 0 20px; }
+.docs__main h3 { font: 500 20px/28px var(--font-body); margin: 32px 0 12px; }
+.docs__main p, .docs__main ul, .docs__main ol { margin: 0 0 16px; }
+.docs__main li { margin-bottom: 6px; }
+.docs__main p, .docs__main li, .docs__main td { overflow-wrap: anywhere; }
+.docs__main :not(pre) > code { font: 400 .875em var(--font-mono); background: rgba(11,20,22,.07); border-radius: 6px; padding: 1px 5px; }
+.docs__main p a, .docs__main li a { text-decoration: underline; }
+.docs__code { position: relative; margin: 0 0 20px; border-radius: 16px; background: #0b1416; color: #e9edec; }
+.docs__code pre { margin: 0; padding: 48px 20px 20px; overflow-x: auto; font: 400 13px/21px var(--font-mono); }
+.docs__code button { position: absolute; top: 10px; right: 10px; font: 500 12px/16px var(--font-body); color: inherit; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.tk-comment { color: #8b9ea2; }
+.tk-string { color: #a9d6b8; }
+.tk-keyword { color: #9fc4e8; }
+.tk-number { color: #e8c99f; }
+.docs__table { overflow-x: auto; margin: 0 0 20px; }
+.docs__table table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.docs__table th, .docs__table td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid rgba(11,20,22,.12); }
+.docs__demo { margin: 0 0 24px; }
+.docs__demo figcaption { font-size: 14px; line-height: 20px; margin-bottom: 12px; }
+.docs__stage { max-height: 620px; overflow: auto; border-radius: 20px; }
+@media (max-width: 899px) {
+  .docs__layout { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 88px 20px 64px; }
+  .docs__side { position: static; max-height: none; }
+  .docs__main h1 { font-size: 34px; line-height: 38px; }
+  .docs__main h2 { font-size: 28px; line-height: 34px; }
+}
+.docs .footer { flex-wrap: wrap; gap: 24px; height: auto; padding-bottom: 48px; }

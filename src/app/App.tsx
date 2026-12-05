@@ -4,6 +4,11 @@ import { caseInputs } from "../context/cases";
 import { CRAFTED_CASE_IDS, VENDOR_CASE_IDS, caseContext, defaultContext, loadCase } from "../context/fixtures";
 import { decodeInput } from "../decode/input";
 import { render } from "../engine";
+import enUi from "../i18n/viewer/en.json";
+import esUi from "../i18n/viewer/es.json";
+import ptUi from "../i18n/viewer/pt-BR.json";
+import { SITE_LANGS, type SiteLang } from "../i18n/site";
+import { pathFor } from "../site/routes";
 import type { Network } from "../engine/context";
 import { LOCALES, type Locale } from "../i18n/format";
 import { RawPanel } from "../ui/components/RawPanel";
@@ -11,59 +16,16 @@ import { Screen } from "../ui/components/TxCard";
 import { buildView, safeAscii } from "../view/model";
 
 // copy: provisional — the viewer's own controls (outside the cards).
-const CHROME: Record<Locale, Record<string, string>> = {
-  es: {
-    title: "¿Qué estás por autorizar?",
-    subtitle: "Prototipo de validación. No firma nada, no envía nada y no se conecta a ninguna red.",
-    input: "Pegá un XDR en base64: transacción, entrada de autorización o preimagen",
-    network: "Red",
-    language: "Idioma",
-    example: "Cargar un caso",
-    none: "— ninguno —",
-    part: "Parte del caso",
-    real: "Transacción real de mainnet",
-    invalid: "No se pudo leer: no es un XDR de transacción, de autorización ni una preimagen admitida.",
-    failed: "No se pudo interpretar este XDR.",
-    rawData: "Ver datos crudos",
-    ignored: "Descripciones ignoradas por inválidas",
-  },
-  "pt-BR": {
-    title: "O que você vai autorizar?",
-    subtitle: "Protótipo de validação. Não assina nada, não envia nada e não se conecta a nenhuma rede.",
-    input: "Cole um XDR em base64: transação, entrada de autorização ou pré-imagem",
-    network: "Rede",
-    language: "Idioma",
-    example: "Carregar um caso",
-    none: "— nenhum —",
-    part: "Parte do caso",
-    real: "Transação real da mainnet",
-    invalid: "Não foi possível ler: não é um XDR de transação, de autorização nem uma pré-imagem aceita.",
-    failed: "Não foi possível interpretar este XDR.",
-    rawData: "Ver dados brutos",
-    ignored: "Descrições ignoradas por serem inválidas",
-  },
-  en: {
-    title: "What are you about to authorize?",
-    subtitle: "Validation prototype. It signs nothing, sends nothing and connects to no network.",
-    input: "Paste a base64 XDR: transaction, authorization entry or preimage",
-    network: "Network",
-    language: "Language",
-    example: "Load a case",
-    none: "— none —",
-    part: "Part of the case",
-    real: "Real mainnet transaction",
-    invalid: "Could not read this: not a transaction, authorization entry or supported preimage XDR.",
-    failed: "This XDR could not be interpreted.",
-    rawData: "Show raw data",
-    ignored: "Descriptions ignored as invalid",
-  },
-};
+const CHROME: Record<Locale, Record<string, string>> = { es: esUi, "pt-BR": ptUi, en: enUi };
 
 const ALL_CASES = [...CRAFTED_CASE_IDS, ...VENDOR_CASE_IDS];
 
+// The path says es or en; the viewer's third language, pt-BR, goes in the query.
+const pathLang = (): SiteLang => (location.pathname.startsWith("/en") ? "en" : "es");
+
 function fromUrl() {
   const q = new URLSearchParams(location.search);
-  const lang = q.get("lang") as Locale;
+  const lang = (q.get("lang") ?? pathLang()) as Locale;
   const id = q.get("caso") ?? "";
   return {
     locale: LOCALES.includes(lang) ? lang : ("es" as Locale),
@@ -89,10 +51,11 @@ export function App() {
   const loaded = useMemo(() => (caseId ? caseContext(loadCase(caseId)) : defaultContext(network)), [caseId, network]);
 
   useEffect(() => {
-    const q = new URLSearchParams({ lang: locale });
+    const siteLang = SITE_LANGS.includes(locale as SiteLang) ? (locale as SiteLang) : pathLang();
+    const q = new URLSearchParams(locale === siteLang ? {} : { lang: locale });
     if (caseId) q.set("caso", caseId);
     if (caseId && part > 0) q.set("parte", String(part + 1));
-    history.replaceState(null, "", `?${q}`);
+    history.replaceState(null, "", pathFor(siteLang, "app") + (q.size ? `?${q}` : "") + location.hash);
     document.documentElement.lang = locale;
   }, [locale, caseId, part]);
 
