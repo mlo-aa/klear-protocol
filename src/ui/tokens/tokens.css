@@ -1,92 +1,104 @@
-/* DESIGN: Emilio — Klear "Optical Clarity". */
+/* DESIGN: Emilio — copy of design/klear-tokens.css. One override, asked for after the handoff:
+   dark --color-raw-bg is Deep Mineral (the handoff says Petrol Slate). */
 :root {
-  --obsidian: #0b1416;
-  --deep-mineral: #182629;
-  --petrol-slate: #30464d;
-  --steel-blue: #607a82;
-  --muted-sage: #8da5a3;
-  --glacier-sage: #b8c9c7;
-  --frost: #dce5e5;
-  --mist: #f0f3f2;
-  --porcelain: #fafbfa;
-  --mineral-sand: #a89c85;
+  /* Primitives */
+  --klear-obsidian: #0B1416;
+  --klear-deep-mineral: #182629;
+  --klear-petrol-slate: #30464D;
+  --klear-steel-blue: #607A82;
+  --klear-muted-sage: #8DA5A3;
+  --klear-glacier-sage: #B8C9C7;
+  --klear-frost: #DCE5E5;
+  --klear-mist: #F0F3F2;
+  --klear-porcelain: #FAFBFA;
+  --klear-mineral-sand: #A89C85;
 
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-text: var(--text);
-  --color-border: var(--border);
-  --color-warning-bg: var(--mineral-sand);
-  --color-warning-text: var(--obsidian);
+  /* Spacing (px, rejilla de 8) */
+  --space-4: 4px; --space-8: 8px; --space-16: 16px; --space-24: 24px;
+  --space-32: 32px; --space-48: 48px; --space-64: 64px; --space-96: 96px;
+  /* Radius */
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px; --radius-full: 999px;
 
-  --font-body: "Space Grotesk", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --text-s: 0.8125rem;
-  --text-m: 1rem;
-  --text-l: 1.375rem;
-
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-6: 1.5rem;
-
-  --radius-s: 6px;
-  --radius-m: 12px;
+  --font-body: "Space Grotesk", system-ui, sans-serif;   /* pesos usados: 400, 500, 700 */
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace; /* pesos usados: 400, 500 */
+  --viewer-w: 420px;
 }
 
-/* light by default */
+/* ───────── Light (por defecto) ───────── */
 :root {
   color-scheme: light;
-  --bg: var(--porcelain);
-  --surface: var(--mist);
-  --text: var(--obsidian);
-  --border: var(--frost);
-  --color-muted: var(--petrol-slate);
-  --color-accent: var(--petrol-slate);
-  --color-described-bg: var(--glacier-sage);
-  --color-described-text: var(--obsidian);
-  --color-raw-bg: var(--frost);
-  --color-raw-text: var(--petrol-slate);
-  --badge-border: transparent;
-  --logo-back: #b8c9c7;
-  --logo-mid: #607a82;
-  --logo-front: #0b1416;
+  --color-bg: var(--klear-mist);
+  --color-surface: var(--klear-porcelain);
+  --color-text: var(--klear-obsidian);
+  --color-muted: var(--klear-petrol-slate);
+  --color-border: var(--klear-frost);
+  --color-accent: var(--klear-petrol-slate);
+  --color-described-bg: var(--klear-glacier-sage);
+  --color-described-text: var(--klear-obsidian);
+  --color-described-border: var(--klear-glacier-sage);
+  --color-raw-bg: var(--klear-frost);
+  --color-raw-text: var(--klear-petrol-slate);
+  --color-raw-border: var(--klear-frost);       /* ojo: el badge/tarjeta «raw» dibujan su trazo con --color-raw-text */
+  --color-warning-bg: var(--klear-mineral-sand);
+  --color-warning-text: var(--klear-obsidian);
+  --color-warning-border: var(--klear-mineral-sand);
+  /* Logo Reveal: tonos SÓLIDOS (opacidad 1), nunca transparencias */
+  --color-logo-back: var(--klear-glacier-sage);
+  --color-logo-mid: var(--klear-steel-blue);
+  --color-logo-front: var(--klear-obsidian);
 }
 
+/* ───────── Dark ───────── */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: var(--obsidian);
-    --surface: var(--deep-mineral);
-    --text: var(--mist);
-    --border: var(--petrol-slate);
-    --color-muted: var(--glacier-sage);
-    --color-accent: var(--glacier-sage);
-    --color-described-bg: var(--petrol-slate);
-    --color-described-text: var(--mist);
-    --color-raw-bg: var(--deep-mineral);
-    --color-raw-text: var(--glacier-sage);
-    --badge-border: var(--border);
-    --logo-back: #30464d;
-    --logo-mid: #607a82;
-    --logo-front: #f0f3f2;
+    --color-bg: var(--klear-obsidian);
+    --color-surface: var(--klear-deep-mineral);
+    --color-text: var(--klear-mist);
+    --color-muted: var(--klear-glacier-sage);
+    --color-border: var(--klear-petrol-slate);
+    --color-accent: var(--klear-muted-sage);
+    --color-described-bg: var(--klear-deep-mineral);
+    --color-described-text: var(--klear-muted-sage);
+    --color-described-border: var(--klear-muted-sage);
+    --color-raw-bg: var(--klear-deep-mineral);
+    --color-raw-text: var(--klear-glacier-sage);
+    --color-raw-border: var(--klear-glacier-sage);
+    --color-warning-bg: var(--klear-deep-mineral);
+    --color-warning-text: var(--klear-mineral-sand);
+    --color-warning-border: var(--klear-mineral-sand);
+    --color-logo-back: var(--klear-petrol-slate);
+    --color-logo-mid: var(--klear-steel-blue);
+    --color-logo-front: var(--klear-mist);
   }
 }
-
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: var(--obsidian);
-  --surface: var(--deep-mineral);
-  --text: var(--mist);
-  --border: var(--petrol-slate);
-  --color-muted: var(--glacier-sage);
-  --color-accent: var(--glacier-sage);
-  --color-described-bg: var(--petrol-slate);
-  --color-described-text: var(--mist);
-  --color-raw-bg: var(--deep-mineral);
-  --color-raw-text: var(--glacier-sage);
-  --badge-border: var(--border);
-  --logo-back: #30464d;
-  --logo-mid: #607a82;
-  --logo-front: #f0f3f2;
+  --color-bg: var(--klear-obsidian);
+  --color-surface: var(--klear-deep-mineral);
+  --color-text: var(--klear-mist);
+  --color-muted: var(--klear-glacier-sage);
+  --color-border: var(--klear-petrol-slate);
+  --color-accent: var(--klear-muted-sage);
+  --color-described-bg: var(--klear-deep-mineral);
+  --color-described-text: var(--klear-muted-sage);
+  --color-described-border: var(--klear-muted-sage);
+  --color-raw-bg: var(--klear-deep-mineral);
+  --color-raw-text: var(--klear-glacier-sage);
+  --color-raw-border: var(--klear-glacier-sage);
+  --color-warning-bg: var(--klear-deep-mineral);
+  --color-warning-text: var(--klear-mineral-sand);
+  --color-warning-border: var(--klear-mineral-sand);
+  --color-logo-back: var(--klear-petrol-slate);
+  --color-logo-mid: var(--klear-steel-blue);
+  --color-logo-front: var(--klear-mist);
 }
+/* alias con los nombres que ya usa el repo */
+:root, :root[data-theme] { --logo-back: var(--color-logo-back); --logo-mid: var(--color-logo-mid); --logo-front: var(--color-logo-front); }
+
+/* Strength of the page atmosphere (derived: Figma only has it dark). */
+:root { --atmos-strength: 0.14; --grain-filter: invert(1); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --atmos-strength: 0.75; --grain-filter: none; }
+}
+:root[data-theme="dark"] { --atmos-strength: 0.75; --grain-filter: none; }

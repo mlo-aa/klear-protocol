@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="9.92 10.49 44.17 43.03">
+  <style>
+    .mid { fill: #607A82 }
+    .front { fill: #0B1416 }
+    @media (prefers-color-scheme: dark) { .front { fill: #F0F3F2 } }
+  </style>
+  <path class="mid" d="M36.8068 10.4873L11.7984 22.9915L10.1849 24.7394L9.91602 51.6302L36.8068 37.9159V10.4873Z"/>
+  <path class="front" d="M54.0841 12.3696L29.0757 24.8738L27.4623 26.6217L27.1934 53.5125L54.0841 39.7982V12.3696Z"/>
+</svg>

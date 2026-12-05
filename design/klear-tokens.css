@@ -1,0 +1,97 @@
+/* design/klear-tokens.css — tokens de Figma «Klear — Identidad» (colecciones Primitives, Color Light/Dark, Spacing, Radius).
+   Archivo NUEVO: no reemplaza src/ui/tokens/tokens.css; copia los valores o impórtalo después. Sin requests externos. */
+:root {
+  /* Primitives */
+  --klear-obsidian: #0B1416;
+  --klear-deep-mineral: #182629;
+  --klear-petrol-slate: #30464D;
+  --klear-steel-blue: #607A82;
+  --klear-muted-sage: #8DA5A3;
+  --klear-glacier-sage: #B8C9C7;
+  --klear-frost: #DCE5E5;
+  --klear-mist: #F0F3F2;
+  --klear-porcelain: #FAFBFA;
+  --klear-mineral-sand: #A89C85;
+
+  /* Spacing (px, rejilla de 8) */
+  --space-4: 4px; --space-8: 8px; --space-16: 16px; --space-24: 24px;
+  --space-32: 32px; --space-48: 48px; --space-64: 64px; --space-96: 96px;
+  /* Radius */
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px; --radius-full: 999px;
+
+  --font-body: "Space Grotesk", system-ui, sans-serif;   /* pesos usados: 400, 500, 700 */
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace; /* pesos usados: 400, 500 */
+  --viewer-w: 420px;
+}
+
+/* ───────── Light (por defecto) ───────── */
+:root {
+  color-scheme: light;
+  --color-bg: var(--klear-mist);
+  --color-surface: var(--klear-porcelain);
+  --color-text: var(--klear-obsidian);
+  --color-muted: var(--klear-petrol-slate);
+  --color-border: var(--klear-frost);
+  --color-accent: var(--klear-petrol-slate);
+  --color-described-bg: var(--klear-glacier-sage);
+  --color-described-text: var(--klear-obsidian);
+  --color-described-border: var(--klear-glacier-sage);
+  --color-raw-bg: var(--klear-frost);
+  --color-raw-text: var(--klear-petrol-slate);
+  --color-raw-border: var(--klear-frost);       /* ojo: el badge/tarjeta «raw» dibujan su trazo con --color-raw-text */
+  --color-warning-bg: var(--klear-mineral-sand);
+  --color-warning-text: var(--klear-obsidian);
+  --color-warning-border: var(--klear-mineral-sand);
+  /* Logo Reveal: tonos SÓLIDOS (opacidad 1), nunca transparencias */
+  --color-logo-back: var(--klear-glacier-sage);
+  --color-logo-mid: var(--klear-steel-blue);
+  --color-logo-front: var(--klear-obsidian);
+}
+
+/* ───────── Dark ───────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: var(--klear-obsidian);
+    --color-surface: var(--klear-deep-mineral);
+    --color-text: var(--klear-mist);
+    --color-muted: var(--klear-glacier-sage);
+    --color-border: var(--klear-petrol-slate);
+    --color-accent: var(--klear-muted-sage);
+    --color-described-bg: var(--klear-deep-mineral);
+    --color-described-text: var(--klear-muted-sage);
+    --color-described-border: var(--klear-muted-sage);
+    --color-raw-bg: var(--klear-petrol-slate);
+    --color-raw-text: var(--klear-glacier-sage);
+    --color-raw-border: var(--klear-glacier-sage);
+    --color-warning-bg: var(--klear-deep-mineral);
+    --color-warning-text: var(--klear-mineral-sand);
+    --color-warning-border: var(--klear-mineral-sand);
+    --color-logo-back: var(--klear-petrol-slate);
+    --color-logo-mid: var(--klear-steel-blue);
+    --color-logo-front: var(--klear-mist);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: var(--klear-obsidian);
+  --color-surface: var(--klear-deep-mineral);
+  --color-text: var(--klear-mist);
+  --color-muted: var(--klear-glacier-sage);
+  --color-border: var(--klear-petrol-slate);
+  --color-accent: var(--klear-muted-sage);
+  --color-described-bg: var(--klear-deep-mineral);
+  --color-described-text: var(--klear-muted-sage);
+  --color-described-border: var(--klear-muted-sage);
+  --color-raw-bg: var(--klear-petrol-slate);
+  --color-raw-text: var(--klear-glacier-sage);
+  --color-raw-border: var(--klear-glacier-sage);
+  --color-warning-bg: var(--klear-deep-mineral);
+  --color-warning-text: var(--klear-mineral-sand);
+  --color-warning-border: var(--klear-mineral-sand);
+  --color-logo-back: var(--klear-petrol-slate);
+  --color-logo-mid: var(--klear-steel-blue);
+  --color-logo-front: var(--klear-mist);
+}
+/* alias con los nombres que ya usa el repo */
+:root, :root[data-theme] { --logo-back: var(--color-logo-back); --logo-mid: var(--color-logo-mid); --logo-front: var(--color-logo-front); }
