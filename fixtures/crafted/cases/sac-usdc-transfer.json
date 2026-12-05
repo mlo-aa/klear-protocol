@@ -1,0 +1,45 @@
+{
+  "id": "sac-usdc-transfer",
+  "title": "OURS (crafted): a SAC transfer of 1250.5 USDC",
+  "draft_sections": ["5.1", "5.3"],
+  "invocation": {
+    "contract_address": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+    "function_name": "transfer",
+    "args": [
+      { "address": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M" },
+      { "address": "GB46FU6LDIONFP2YMBEIINFRLREGDKWWAWLNESNZCGEME5J7KEFCDLFV" },
+      { "i128": "12505000000" }
+    ]
+  },
+  "contracts": {
+    "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75": {
+      "kind": "stellar_asset",
+      "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+    }
+  },
+  "descriptors": [],
+  "notes": ["Not a real transaction. KHADEVS has no SAC transfer case."],
+  "expected": {
+    "operations": [
+      {
+        "invocation": {
+          "described": true,
+          "intent": "Send tokens",
+          "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+          "asset": "USDC (issuer GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN)",
+          "function": "transfer",
+          "fields": [
+            { "label": "Amount", "value": "1250.5 USDC" },
+            { "label": "Recipient", "value": "GB46FU6LDIONFP2YMBEIINFRLREGDKWWAWLNESNZCGEME5J7KEFCDLFV" },
+            { "label": "From", "value": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M" }
+          ],
+          "raw": [
+            { "label": "from", "value": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M" },
+            { "label": "to", "value": "GB46FU6LDIONFP2YMBEIINFRLREGDKWWAWLNESNZCGEME5J7KEFCDLFV" },
+            { "label": "amount", "value": "12505000000" }
+          ]
+        }
+      }
+    ]
+  }
+}

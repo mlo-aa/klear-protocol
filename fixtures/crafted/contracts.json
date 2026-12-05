@@ -1,0 +1,7 @@
+{
+  "_note": "OURS, not KHADEVS. The USDC Stellar Asset Contract on mainnet. The asset is only used after it hashes to the ID (draft §5.3); the issuer is the one in KHADEVS' sac-impersonation case.",
+  "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75": {
+    "kind": "stellar_asset",
+    "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+  }
+}

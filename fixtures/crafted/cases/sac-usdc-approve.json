@@ -1,0 +1,73 @@
+{
+  "id": "sac-usdc-approve",
+  "title": "OURS (crafted): an ADDRESS_V2 authorization to approve 500 USDC",
+  "draft_sections": ["5.2", "5.3"],
+  "auth": [
+    {
+      "credentials": {
+        "address_v2": {
+          "address": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M",
+          "nonce": "1",
+          "signature_expiration_ledger": 65600000,
+          "signature": "void"
+        }
+      },
+      "root_invocation": {
+        "function": {
+          "contract_fn": {
+            "contract_address": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+            "function_name": "approve",
+            "args": [
+              { "address": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M" },
+              { "address": "CCPGFQUTSEHDIQODRE3GJDNE64A35HZ32L7LPDN7GXOCIYNBJSMS6V6B" },
+              { "i128": "5000000000" },
+              { "u32": 66000000 }
+            ]
+          }
+        },
+        "sub_invocations": []
+      }
+    }
+  ],
+  "contracts": {
+    "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75": {
+      "kind": "stellar_asset",
+      "asset": "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
+    }
+  },
+  "descriptors": [],
+  "notes": ["Not a real authorization. KHADEVS has no SAC approve case for USDC."],
+  "expected": {
+    "operations": [],
+    "standalone_auth": [
+      {
+        "credentials": {
+          "kind": "address_v2",
+          "address": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M",
+          "signature_expiration_ledger": 65600000
+        },
+        "tree": {
+          "display": {
+            "described": true,
+            "intent": "Approve token spending",
+            "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+            "asset": "USDC (issuer GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN)",
+            "function": "approve",
+            "fields": [
+              { "label": "Spender", "value": "CCPGFQUTSEHDIQODRE3GJDNE64A35HZ32L7LPDN7GXOCIYNBJSMS6V6B" },
+              { "label": "Allowance", "value": "500 USDC" },
+              { "label": "Expires (ledger)", "value": "66000000" },
+              { "label": "Owner", "value": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M" }
+            ],
+            "raw": [
+              { "label": "from", "value": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M" },
+              { "label": "spender", "value": "CCPGFQUTSEHDIQODRE3GJDNE64A35HZ32L7LPDN7GXOCIYNBJSMS6V6B" },
+              { "label": "amount", "value": "5000000000" },
+              { "label": "live_until_ledger", "value": "66000000" }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
