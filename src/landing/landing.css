@@ -45,3 +45,8 @@ html:has(body.landing-body) { color-scheme: light; }
   .nav .lockup > span { display: none; }
   .nav .nav__end .btn { padding: 0 14px; }
 }
+
+/* The English headline is a little longer than the Spanish one the sizes were drawn for. */
+@media (max-width: 430px) {
+  html:lang(en) .hero__content .t-display { font-size: min(34px, 8.7vw); line-height: 40px; }
+}

@@ -8,8 +8,8 @@ const code = readdirSync(assets)
   .map((f) => readFileSync(new URL(f, assets), "utf8"));
 const starts = code.join("\n").match(/getElementById\([`"']root[`"']\)/g)?.length ?? 0;
 const wasm = readdirSync(assets).some((f) => f.endsWith(".wasm"));
-if (starts < 2 || !wasm) {
-  console.error(`broken web build: ${starts} page entry points (expected 2), wasm ${wasm}`);
+if (starts < 3 || !wasm) {
+  console.error(`broken web build: ${starts} page entry points (expected 3: landing, docs, viewer), wasm ${wasm}`);
   process.exit(1);
 }
 console.log("web build ok");
