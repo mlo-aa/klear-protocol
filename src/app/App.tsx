@@ -80,6 +80,7 @@ export function App() {
   const [part, setPart] = useState(initial.part);
   const [typed, setTyped] = useState("");
   const ui = CHROME[locale];
+  const shownNetwork: Network = caseId ? "mainnet" : network;
 
   const inputs = useMemo(() => (caseId ? caseInputs(loadCase(caseId)) : []), [caseId]);
   const current = inputs[part] ?? inputs[0];
@@ -119,11 +120,15 @@ export function App() {
         </div>
       </div>
       <header>
-        {/* copy: provisional */}
-        <p className="brand">
-          <KlearLogo />
-          Klear.
-        </p>
+        <div className="topbar">
+          {/* copy: provisional */}
+          <p className="brand">
+            <KlearLogo />
+            Klear.
+          </p>
+          {/* copy: provisional — the network the input is read against; a case is always mainnet */}
+          <span className="network">Stellar / {shownNetwork === "mainnet" ? "Mainnet" : "Testnet"}</span>
+        </div>
         <h1>{ui.title}</h1>
         <p className="muted">{ui.subtitle}</p>
       </header>
@@ -139,7 +144,7 @@ export function App() {
         </label>
         <label>
           {ui.network}
-          <select value={caseId ? "mainnet" : network} disabled={!!caseId} onChange={(e) => setNetwork(e.target.value as Network)}>
+          <select value={shownNetwork} disabled={!!caseId} onChange={(e) => setNetwork(e.target.value as Network)}>
             <option value="mainnet">Mainnet</option>
             <option value="testnet">Testnet</option>
           </select>

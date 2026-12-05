@@ -13,6 +13,8 @@ main { max-width: calc(var(--viewer-w) + 2 * var(--space-16)); margin: 0 auto; p
 header { display: flex; flex-direction: column; gap: var(--space-24); }
 .brand { display: flex; align-items: center; gap: var(--space-8); margin: 0;
   font: 700 20px/28px var(--font-body); letter-spacing: -0.03em; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-16); }
+.network { font: 500 12px/16px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); }
 .brand svg { height: 20px; width: auto; flex: none; }
 h1 { margin: 0; font: 500 28px/36px var(--font-body); letter-spacing: -0.03em; }
 header p.muted { margin: calc(-1 * var(--space-16)) 0 0; }
