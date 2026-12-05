@@ -1,0 +1,68 @@
+{
+  "id": "hostile-symbol",
+  "title": "A token whose own symbol carries a right-to-left override: the whole call is raw",
+  "draft_sections": [
+    "3.1",
+    "4.4"
+  ],
+  "invocation": {
+    "contract_address": "CADRAEVL5FJLLBHKOC2UAOUMNORGMXP2BNVHSLIBJGKTIIVKCWSIRJMC",
+    "function_name": "transfer",
+    "args": [
+      {
+        "address": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
+      },
+      {
+        "address": "GBHIYTQKRY23I5QT3EO54YNC657BMUAQN5T2YKMOLHAVY5UURATCS2XH"
+      },
+      {
+        "i128": "250000000"
+      }
+    ]
+  },
+  "contracts": {
+    "CADRAEVL5FJLLBHKOC2UAOUMNORGMXP2BNVHSLIBJGKTIIVKCWSIRJMC": {
+      "kind": "wasm",
+      "wasm_hash": "1eb6829e25a4b88bf515eb344de595405c19938ea88034669bc5ac8869c03a3e"
+    }
+  },
+  "tokens": {
+    "CADRAEVL5FJLLBHKOC2UAOUMNORGMXP2BNVHSLIBJGKTIIVKCWSIRJMC": {
+      "decimals": 7,
+      "symbol": "USD‮CTEST",
+      "source": "contract"
+    }
+  },
+  "descriptors": [
+    "descriptors/crafted/token.json"
+  ],
+  "notes": [
+    "The symbol returned by the token contains U+202E. §3.1 requires printable ASCII and makes anything else a check failure, so the intent is not shown and the call is raw."
+  ],
+  "expected": {
+    "operations": [
+      {
+        "invocation": {
+          "contract": "CADRAEVL5FJLLBHKOC2UAOUMNORGMXP2BNVHSLIBJGKTIIVKCWSIRJMC",
+          "described": false,
+          "function": "transfer",
+          "not_described": "argument check failed: the symbol of CADRAEVL5FJLLBHKOC2UAOUMNORGMXP2BNVHSLIBJGKTIIVKCWSIRJMC is empty or not printable ASCII",
+          "raw": [
+            {
+              "label": "from",
+              "value": "GAXK4ABJ673Y2PJ2HFOHSA2Z3BQ532KLWAWYCGKAVFDUBBKXUTJE555M"
+            },
+            {
+              "label": "to",
+              "value": "GBHIYTQKRY23I5QT3EO54YNC657BMUAQN5T2YKMOLHAVY5UURATCS2XH"
+            },
+            {
+              "label": "amount",
+              "value": "250000000"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
