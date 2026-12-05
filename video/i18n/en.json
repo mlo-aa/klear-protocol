@@ -1,0 +1,9 @@
+{
+  "signing": "You're signing this.",
+  "question": "Do you know what it does?",
+  "drop": "Drop it into your wallet.",
+  "devs": "FOR DEVELOPERS",
+  "openSource": "Open source · Built on Stellar",
+  "real": "The real viewer · mainnet transaction",
+  "paste": "Paste"
+}
