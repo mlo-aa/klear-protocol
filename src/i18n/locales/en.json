@@ -17,9 +17,9 @@
   "sac.trust.intent": "Add trustline",
   "sac.trust.addr": "Account",
 
-  "state.described": "Described",
+  "state.described": "With description",
   "state.described.hint": "A description matches this call. That does not mean the contract is honest.",
-  "state.raw": "Unverified — technical view",
+  "state.raw": "No description — technical view",
 
   "card.contract": "Contract",
   "card.function": "Function",

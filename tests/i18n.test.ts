@@ -72,7 +72,7 @@ describe("all or nothing", () => {
     expect(card.untranslated).toBeDefined();
     expect(card.intent!.text).toBe("Send tokens");
     expect(card.lines.map((l) => l.label.text)).toContain("Recipient");
-    expect(card.badge.text).toBe("Described");
+    expect(card.badge.text).toBe("With description");
   });
 
   it("an untranslated descriptor keeps its whole card in English", () => {
@@ -82,7 +82,7 @@ describe("all or nothing", () => {
     const [swap] = cards(view);
     expect(swap.lang).toBe("en");
     expect(swap.untranslated!.text).toMatch(/Sin traducción/);
-    expect([swap.badge.text, swap.intent!.text, swap.lines[0].label.text]).toEqual(["Described", "Swap tokens", "You pay"]);
+    expect([swap.badge.text, swap.intent!.text, swap.lines[0].label.text]).toEqual(["With description", "Swap tokens", "You pay"]);
     // the SAC transfer below it is still in Spanish
     expect(cards(view).find((c) => c.intent?.text === "Enviar tokens")).toBeDefined();
   });
@@ -100,11 +100,11 @@ describe("cards that must not be described (acceptance criterion 2)", () => {
     "tuple-struct-by-member-name",
     "tuple-struct-wrong-length",
   ];
-  it.each(mustBeRaw)("%s shows the unverified state and a reason", (id) => {
+  it.each(mustBeRaw)("%s shows the no-description state and a reason", (id) => {
     const raw = screens(id, "es").flatMap((s) => cards(s.view)).filter((c) => c.state === "raw");
     expect(raw.length).toBeGreaterThan(0);
     for (const card of raw) {
-      expect(card.badge.text).toBe("No verificado — vista técnica");
+      expect(card.badge.text).toBe("Sin descripción — vista técnica");
       expect(card.reason!.text.text).toBeTruthy();
       expect(card.intent?.source).not.toBe("descriptor");
       expect(card.raw.length).toBeGreaterThan(0);

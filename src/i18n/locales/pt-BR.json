@@ -17,9 +17,9 @@
   "sac.trust.intent": "Adicionar linha de confiança",
   "sac.trust.addr": "Conta",
 
-  "state.described": "Descrito",
+  "state.described": "Com descrição",
   "state.described.hint": "Existe uma descrição que corresponde a esta chamada. Isso não garante que o contrato seja honesto.",
-  "state.raw": "Não verificado — visão técnica",
+  "state.raw": "Sem descrição — visão técnica",
 
   "card.contract": "Contrato",
   "card.function": "Função",

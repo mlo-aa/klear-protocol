@@ -220,6 +220,7 @@ class Builder {
     const card: CardView = {
       state: call.described ? "described" : "raw",
       lang,
+      // copy: provisional — state words (state.*). Never "verified": only a matching description was checked.
       badge: say(call.described ? "state.described" : "state.raw"),
       untranslated: words.untranslated ? this.say("card.untranslated", {}, this.options.locale) : undefined,
       lines: head,
