@@ -1,0 +1,9 @@
+{
+  "signing": "Estás por firmar esto.",
+  "question": "¿Sabés lo que hace?",
+  "drop": "Sumalo a tu wallet.",
+  "devs": "PARA DEVS",
+  "openSource": "Código abierto · Construido sobre Stellar",
+  "real": "El viewer real · transacción de mainnet",
+  "paste": "Pegar"
+}
