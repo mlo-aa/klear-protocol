@@ -1,5 +1,5 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": { "types": ["vite/client"] },
-  "include": ["main.tsx", "samples.ts"]
+  "include": ["main.tsx", "samples.ts", "i18n/*.json"]
 }

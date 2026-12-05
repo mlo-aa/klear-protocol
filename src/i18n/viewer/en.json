@@ -11,5 +11,6 @@
   "invalid": "Could not read this: not a transaction, authorization entry or supported preimage XDR.",
   "failed": "This XDR could not be interpreted.",
   "rawData": "Show raw data",
-  "ignored": "Descriptions ignored as invalid"
+  "ignored": "Descriptions ignored as invalid",
+  "empty": "There is no XDR to show."
 }

@@ -73,6 +73,8 @@ export interface OperationView {
 }
 
 export interface ScreenView {
+  /** name of the buttons that copy an address */
+  copy: Atom;
   /** shown on top when the XDR was built from a case */
   example?: Atom;
   warnings: Atom[];
@@ -290,7 +292,7 @@ class Builder {
   }
 
   screen(result: Result): ScreenView {
-    const view: ScreenView = { warnings: [], lines: [], operations: [], auth: [] };
+    const view: ScreenView = { copy: this.say("ui.copy"), warnings: [], lines: [], operations: [], auth: [] };
     // copy: provisional
     if (this.options.derived) view.example = this.say("tx.example");
     if (result.type !== "transaction") {

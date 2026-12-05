@@ -1,6 +1,6 @@
 // TxCard, StatusBadge, FieldRow, AuthTree.  DESIGN: Emilio
 import type { AuthView, CardView, Line, OperationView, ScreenView, TreeView } from "../../view/model";
-import { T, Value } from "./Atoms";
+import { CopyLabel, T, Value } from "./Atoms";
 
 export function FieldRow({ line, featured }: { line: Line; featured?: boolean }) {
   return (
@@ -200,31 +200,33 @@ function Operation({ op }: { op: OperationView }) {
 
 export function Screen({ view }: { view: ScreenView }) {
   return (
-    <div className="screen">
-      {view.example && (
-        <p className="warning">
-          <T atom={view.example} />
-        </p>
-      )}
-      {view.warnings.map((w, i) => (
-        <p className="warning" key={i}>
-          <T atom={w} />
-        </p>
-      ))}
-      {view.title && (
-        <section className="tx">
-          <h2>
-            <T atom={view.title} />
-          </h2>
-          <Rows lines={view.lines} />
-        </section>
-      )}
-      {view.operations.map((op, i) => (
-        <Operation key={i} op={op} />
-      ))}
-      {view.auth.map((a, i) => (
-        <AuthEntry key={i} auth={a} />
-      ))}
-    </div>
+    <CopyLabel value={view.copy.text}>
+      <div className="screen">
+        {view.example && (
+          <p className="warning">
+            <T atom={view.example} />
+          </p>
+        )}
+        {view.warnings.map((w, i) => (
+          <p className="warning" key={i}>
+            <T atom={w} />
+          </p>
+        ))}
+        {view.title && (
+          <section className="tx">
+            <h2>
+              <T atom={view.title} />
+            </h2>
+            <Rows lines={view.lines} />
+          </section>
+        )}
+        {view.operations.map((op, i) => (
+          <Operation key={i} op={op} />
+        ))}
+        {view.auth.map((a, i) => (
+          <AuthEntry key={i} auth={a} />
+        ))}
+      </div>
+    </CopyLabel>
   );
 }

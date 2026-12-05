@@ -1,6 +1,6 @@
 // Text, AddressDisplay and IssuerTag: the only places where atoms become text.
 // DESIGN: Emilio
-import { useState } from "react";
+import { createContext, useContext, useState } from "react";
 import type { Atom } from "../../view/model";
 
 export function T({ atom, className }: { atom: Atom; className?: string }) {
@@ -11,15 +11,19 @@ export function T({ atom, className }: { atom: Atom; className?: string }) {
   );
 }
 
+/** The copy buttons' name, in the screen's language. */
+export const CopyLabel = createContext("");
+
 function CopyButton({ value }: { value: string }) {
   const [copied, setCopied] = useState(false);
+  const label = useContext(CopyLabel);
   // The button's icon is drawn in CSS so it adds no unsourced text.
   return (
     <button
       type="button"
       className={copied ? "copy copied" : "copy"}
-      title="Copiar / Copy"
-      aria-label="Copiar / Copy"
+      title={label}
+      aria-label={label}
       onClick={() => {
         void navigator.clipboard?.writeText(value).then(() => setCopied(true));
       }}

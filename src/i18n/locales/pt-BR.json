@@ -17,6 +17,8 @@
   "sac.trust.intent": "Adicionar linha de confiança",
   "sac.trust.addr": "Conta",
 
+  "ui.copy": "Copiar",
+
   "state.described": "Com descrição",
   "state.described.hint": "Existe uma descrição que corresponde a esta chamada. Isso não garante que o contrato seja honesto.",
   "state.raw": "Sem descrição — visão técnica",

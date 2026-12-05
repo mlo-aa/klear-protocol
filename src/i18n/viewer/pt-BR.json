@@ -11,5 +11,6 @@
   "invalid": "Não foi possível ler: não é um XDR de transação, de autorização nem uma pré-imagem aceita.",
   "failed": "Não foi possível interpretar este XDR.",
   "rawData": "Ver dados brutos",
-  "ignored": "Descrições ignoradas por serem inválidas"
+  "ignored": "Descrições ignoradas por serem inválidas",
+  "empty": "Não há nenhum XDR para mostrar."
 }

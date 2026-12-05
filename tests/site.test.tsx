@@ -1,5 +1,10 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import sample from "../vendor/khadevs-cases/real/blend-submit.json";
+import { describeScreen } from "../src/lib/describe";
+import { Screen } from "../src/ui/components/TxCard";
+import demoEn from "../examples/wallet-demo/i18n/en.json";
+import demoEs from "../examples/wallet-demo/i18n/es.json";
 import { sections, SECTION_IDS } from "../src/docs/content";
 import { SITE } from "../src/i18n/site";
 import viewerEn from "../src/i18n/viewer/en.json";
@@ -25,6 +30,7 @@ describe("site", () => {
     expect(shape(SITE.en)).toEqual(shape(SITE.es));
     expect(shape(viewerEn)).toEqual(shape(viewerEs));
     expect(shape(viewerPt)).toEqual(shape(viewerEs));
+    expect(shape(demoEn)).toEqual(shape(demoEs));
   });
 
   it("picks the browser's language, Spanish otherwise", () => {
@@ -66,5 +72,16 @@ describe("site", () => {
     expect(html).toContain("Know what you sign.");
     expect(html).toContain('href="/en/docs"');
     expect(html).not.toMatch(/Sabé|Firmá|Probar|Descripci|Comisión/);
+  });
+});
+
+describe("copy buttons", () => {
+  it("are named in the screen's language", async () => {
+    for (const [lang, label] of [["es", "Copiar"], ["pt-BR", "Copiar"], ["en", "Copy"]] as const) {
+      const { screen } = await describeScreen(sample.envelope_xdr, { network: "mainnet", lang });
+      const html = renderToStaticMarkup(<Screen view={screen} />);
+      expect(html).toContain(`aria-label="${label}"`);
+      expect(html).not.toContain("Copiar / Copy");
+    }
   });
 });
