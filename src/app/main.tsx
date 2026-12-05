@@ -6,7 +6,7 @@ import "../ui/tokens/tokens.css";
 import "../ui/styles.css";
 
 // The XDR codec is a local wasm file; the app imports the engine only after it is ready.
-await init({ module_or_path: wasmUrl });
+await init(wasmUrl);
 const { App } = await import("./App");
 
 createRoot(document.getElementById("root")!).render(
