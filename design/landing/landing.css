@@ -1,0 +1,366 @@
+/* design/landing/landing.css — Landing de Klear (Figma «Klear — Identidad», página «Landing»).
+   Requiere, en este orden:  ../klear-tokens.css  ·  ../texture/klear-atmosphere.css  ·  landing.css
+   Sin requests externos (fuentes autoalojadas en el repo; imágenes en ./images). Valores medidos de Figma salvo los marcados «derivado».
+   Convenciones: px de diseño = px CSS a 1440. Modo: la página es CLARA (Mist) y los paneles hero / producto / cierre son OSCUROS (.theme-dark). */
+
+/* ───────────────── 0. Temas por ámbito (independientes del SO) ───────────────── */
+.theme-light, .theme-dark { color: var(--color-text); }
+.theme-light {
+  --color-bg: var(--klear-mist);            --color-surface: var(--klear-porcelain);
+  --color-text: var(--klear-obsidian);      --color-muted: var(--klear-petrol-slate);
+  --color-border: var(--klear-frost);       --color-accent: var(--klear-petrol-slate);
+  --color-described-bg: var(--klear-glacier-sage); --color-described-text: var(--klear-obsidian); --color-described-border: var(--klear-glacier-sage);
+  --color-raw-bg: var(--klear-frost);       --color-raw-text: var(--klear-petrol-slate);
+  --logo-back: var(--klear-glacier-sage);   --logo-mid: var(--klear-steel-blue); --logo-front: var(--klear-obsidian);
+  --lp-line2: var(--klear-steel-blue);      /* 2.ª línea de titulares sobre claro */
+}
+.theme-dark {
+  --color-bg: var(--klear-obsidian);        --color-surface: var(--klear-deep-mineral);
+  --color-text: var(--klear-mist);          --color-muted: var(--klear-glacier-sage);
+  --color-border: var(--klear-petrol-slate);--color-accent: var(--klear-muted-sage);
+  --color-described-bg: var(--klear-deep-mineral); --color-described-text: var(--klear-muted-sage); --color-described-border: var(--klear-muted-sage);
+  --color-raw-bg: var(--klear-petrol-slate);--color-raw-text: var(--klear-glacier-sage);
+  --logo-back: var(--klear-petrol-slate);   --logo-mid: var(--klear-steel-blue); --logo-front: var(--klear-mist);
+  --lp-line2: var(--klear-muted-sage);      /* 2.ª línea de titulares sobre oscuro */
+}
+
+/* ───────────────── 1. Base de página ───────────────── */
+.landing { --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-soft: cubic-bezier(.2, .8, .2, 1);
+  --shadow-card: 0 1px 2px rgba(11,20,22,.04), 0 16px 40px -8px rgba(11,20,22,.07);   /* «Landing/Card shadow» (2 capas; Figma: y1 blur2 4% + y16 blur40 spread−8 7%) */
+  --shadow-card-hover: 0 2px 4px rgba(11,20,22,.05), 0 28px 56px -12px rgba(11,20,22,.16);  /* derivado (hover) */
+  max-width: 1440px; margin: 0 auto; background: var(--color-bg); color: var(--color-text);
+  font: 400 16px/24px var(--font-body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.landing *, .landing *::before, .landing *::after { box-sizing: border-box; }
+.landing h1, .landing h2, .landing h3, .landing p { margin: 0; }
+.landing a { text-decoration: none; }
+.landing a:not(.btn):not(.lockup) { color: inherit; }
+.landing svg { display: block; }
+body.landing-body { margin: 0; background: var(--klear-mist); }
+
+/* ───────────────── 2. Estilos de texto «Landing/*» (Figma) ─────────────────
+   familia · tamaño/interlineado · peso · tracking.  Space Grotesk salvo Label (IBM Plex Mono). */
+.t-display   { font: 400 88px/92px var(--font-body); letter-spacing: -0.04em; }    /* Landing/Display */
+.t-display-m { font: 400 38px/42px var(--font-body); letter-spacing: -0.035em; }   /* Landing/Display Mobile (en Figma 38; se bajó de 44 para que no parta la línea) */
+.t-h2        { font: 400 56px/60px var(--font-body); letter-spacing: -0.035em; }   /* Landing/H2 */
+.t-h2-m      { font: 400 34px/38px var(--font-body); letter-spacing: -0.03em; }    /* Landing/H2 Mobile */
+.t-lead      { font: 400 20px/30px var(--font-body); letter-spacing: -0.01em; }    /* Landing/Lead */
+.t-stat      { font: 400 44px/48px var(--font-body); letter-spacing: -0.03em; }    /* Landing/Stat */
+.t-card      { font: 500 22px/28px var(--font-body); letter-spacing: -0.015em; }   /* Landing/Card Title */
+.t-number    { font: 400 96px/96px var(--font-body); letter-spacing: -0.05em; }    /* Landing/Number */
+.t-button    { font: 500 15px/20px var(--font-body); letter-spacing: -0.005em; }   /* Landing/Button */
+.t-body      { font: 400 16px/24px var(--font-body); }                             /* Body/Default */
+.t-small     { font: 400 14px/20px var(--font-body); }                             /* Body/Small */
+.t-label     { font: 500 12px/16px var(--font-mono); letter-spacing: .10em; }      /* Label/Mono (mayúsculas en el texto) */
+.t-data      { font: 400 14px/20px var(--font-mono); }                             /* Data/Mono */
+
+/* Titular de 2 tonos: <h2 class="t-h2 two-tone"><span>Línea 1</span><span>Línea 2</span></h2> */
+.two-tone { display: flex; flex-direction: column; }
+.two-tone > span { display: block; }
+.two-tone > span + span { color: var(--lp-line2); }
+
+/* ───────────────── 3. Componentes ───────────────── */
+/* 3.1 Tag (Landing/Tag): píldora 30 px */
+.tag { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 6px 14px 6px 12px;
+  border-radius: 999px; background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-muted); }
+.tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); flex: none; }
+
+/* 3.2 Button (Landing/Button): Primary / Secondary, 48 px, píldora */
+.btn { --mx: 50%; --my: 50%; position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 48px; padding: 0 24px; border-radius: 999px; cursor: pointer; white-space: nowrap; border: 1px solid transparent;
+  font: 500 15px/20px var(--font-body); letter-spacing: -0.005em; overflow: hidden;
+  transition: transform 220ms var(--ease-soft), box-shadow 220ms var(--ease-soft), background-color 220ms, border-color 220ms; }
+.btn--primary { background: var(--color-text); color: var(--color-bg); padding-right: 20px;
+  box-shadow: 0 8px 20px -6px rgba(11,20,22,.20); }
+.btn--secondary { background: transparent; color: var(--color-text); border-color: var(--color-border); }
+.btn .arrow { width: 16px; height: 16px; transition: transform 260ms var(--ease-soft); }
+.btn::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 220ms;     /* brillo que sigue al puntero (motion.js pone --mx/--my) */
+  background: radial-gradient(120px circle at var(--mx) var(--my), rgba(255,255,255,.28), transparent 70%); }
+.btn--secondary::after { background: radial-gradient(120px circle at var(--mx) var(--my), rgba(255,255,255,.10), transparent 70%); }
+.theme-light .btn--secondary::after { background: radial-gradient(120px circle at var(--mx) var(--my), rgba(11,20,22,.06), transparent 70%); }
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-1px); }
+  .btn--primary:hover { box-shadow: 0 14px 28px -8px rgba(11,20,22,.32); }
+  .btn--secondary:hover { border-color: var(--color-muted); }
+  .btn:hover::after { opacity: 1; }
+  .btn:hover .arrow { transform: translate(2px, -2px); }
+}
+.btn:active { transform: translateY(0) scale(.98); transition-duration: 90ms; }
+.btn:focus-visible, .landing a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+/* 3.3 Lockup (Reveal Default 28.8×21 + «Klear» 22/28 Medium −2 %) */
+.lockup { display: inline-flex; align-items: center; gap: 10px; color: var(--color-text); }
+.lockup svg { width: 28.8px; height: 21px; flex: none; overflow: visible; }       /* viewBox del Reveal Default: "1.08 9.34 61.45 44.91" */
+.lockup span { font: 500 22px/28px var(--font-body); letter-spacing: -0.02em; }
+
+/* 3.4 Card (Step Card / Stat Card / comparación): superficie + «Landing/Card shadow» */
+.card-l { background: var(--color-surface); box-shadow: var(--shadow-card); border-radius: 24px; }
+.icon-chip { width: 36px; height: 36px; border-radius: 8px; background: var(--color-bg); display: grid; place-items: center; flex: none; color: var(--color-accent); }
+.icon-chip svg { width: 16px; height: 16px; }
+
+/* 3.5 Atmósfera (Figma: clon de «Gradient / Through» o «Focus», 1440×900 fijo, centrado en el panel, recortado por él).
+   Usa las clases de ../texture/klear-atmosphere.css y fija el lienzo en px (--u:1px). Modificar con --ay (top) y, si hace falta, --H/height. */
+.atmos.klear-atmos { position: absolute; z-index: 0; left: 50%; margin-left: -720px; top: var(--ay, 0); width: 1440px; height: 900px; --u: 1px; pointer-events: none; }
+.atmos.klear-atmos > .b { will-change: auto; }
+
+/* ───────────────── 4. Layout desktop (≥ 1024 px) ───────────────── */
+.sec { position: relative; }
+.sec-head { display: flex; justify-content: space-between; align-items: flex-end; width: 100%; }
+.sec-head__left { display: flex; flex-direction: column; gap: 28px; }
+.sec-head__right { display: flex; flex-direction: column; gap: 28px; width: 400px; flex: none; color: var(--color-muted); }
+.sec-head--center { flex-direction: column; align-items: center; text-align: center; gap: 28px; }
+.sec-head--center .tag { align-self: center; }
+
+/* 4.1 Nav glass — Figma: 1360×64 dentro del hero (24 px de margen), radio 999, relleno blanco 6 %, trazo blanco 12 %, BACKGROUND_BLUR 24 → CSS blur(12px) */
+.nav { position: fixed; z-index: 50; top: 36px; left: 50%; translate: -50% 0; width: min(1360px, calc(100% - 80px)); height: 64px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 8px 0 24px; border-radius: 999px;
+  background: rgba(255,255,255,.059); border: 1px solid rgba(255,255,255,.12);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  transition: width 420ms var(--ease-out), height 420ms var(--ease-out), top 420ms var(--ease-out), background-color 300ms, box-shadow 300ms; }
+.nav__links { display: flex; gap: 40px; font: 400 14px/20px var(--font-body); }
+.nav__links a { opacity: .82; transition: opacity 180ms; background: linear-gradient(currentColor, currentColor) left 100% / 0 1px no-repeat; transition: opacity 180ms, background-size 240ms var(--ease-soft); padding-bottom: 2px; }
+.nav__links a:hover { opacity: 1; background-size: 100% 1px; }
+.nav__menu { display: none; }
+.nav.is-compact { top: 12px; width: min(760px, calc(100% - 32px)); height: 52px;       /* derivado: nav compacta al scrollear */
+  background: rgba(11,20,22,.72); border-color: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: 0 12px 32px -12px rgba(11,20,22,.45); }
+.nav.is-compact .btn { height: 38px; padding: 0 18px; }
+.nav .btn { transition: height 420ms var(--ease-out), padding 420ms var(--ease-out), transform 220ms var(--ease-soft), box-shadow 220ms; }
+
+/* 4.2 Hero (oscuro): panel 1408×860 con margen 16, radio 28 */
+.hero-wrap { padding: 16px; }
+.hero { position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; min-height: 860px; background: var(--color-bg);
+  padding: 84px 24px 64px;       /* 20 + 64 de nav (la nav es fixed) */
+  display: flex; flex-direction: column; justify-content: flex-end; }
+.hero .atmos { --ay: -20px; }                          /* «Gradient / Through», x −16 / y −20 */
+.hero__img { position: absolute; z-index: 1; top: -24px; right: -288px; width: 1600px; height: 900px; object-fit: cover; max-width: none;
+  mix-blend-mode: screen; opacity: .95; pointer-events: none; user-select: none; }
+.hero__veil { position: absolute; z-index: 2; inset: 0; pointer-events: none;
+  background: linear-gradient(to right, rgba(11,20,22,.92) 0%, rgba(11,20,22,.55) 45%, rgba(11,20,22,0) 80%); }
+.hero__inner { position: relative; z-index: 3; padding: 0 40px; }
+.hero__content { display: flex; flex-direction: column; gap: 32px; width: 820px; max-width: 100%; align-items: flex-start; }
+.hero__content .sub { color: var(--color-muted); }
+.hero__ctas { display: flex; gap: 12px; }
+
+/* 4.3 Problema */
+.problema { padding: 160px 64px 80px; display: flex; flex-direction: column; gap: 72px; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; }
+.compare__card { height: 760px; padding: 36px 40px 40px; border-radius: 28px; display: flex; flex-direction: column; gap: 28px; background: var(--color-surface); box-shadow: var(--shadow-card); }
+.compare__top { display: flex; justify-content: space-between; align-items: center; color: var(--color-muted); }
+.compare__top .kicker { color: var(--color-muted); } .compare__card--klear .kicker { color: var(--color-text); }
+.xdr { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 16px; padding: 28px; background: var(--color-raw-bg); color: var(--color-raw-text);
+  font: 400 14px/26px var(--font-mono); overflow-wrap: anywhere; }
+.xdr::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 220px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(220,229,229,0), var(--color-raw-bg)); }      /* Frost → desvanece el XDR */
+.verdict { display: flex; flex-direction: column; gap: 6px; } .verdict p { color: var(--color-muted); }
+.stage { flex: 1; min-height: 0; border-radius: 16px; background: var(--color-bg); display: grid; place-items: center; overflow: hidden; }
+
+/* 4.4 Cómo funciona */
+.como { padding: 128px 64px 160px; display: flex; flex-direction: column; gap: 80px; overflow: hidden; overflow: clip; }   /* clip (no hidden): hidden rompería el position:sticky del scrollytelling */
+.grid-bg { position: absolute; z-index: 0; left: 50%; margin-left: -720px; top: 0; width: 1440px; height: 960px; pointer-events: none;
+  background-image: linear-gradient(to right, var(--color-border) 1px, transparent 1px), linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+  background-size: 80px 80px;                                                                  /* 1 px de Frost cada 80 px */
+  -webkit-mask-image: radial-gradient(ellipse 720px 480px at 50% 50%, rgba(0,0,0,.8) 0, rgba(0,0,0,.5) 55%, transparent 100%);
+          mask-image: radial-gradient(ellipse 720px 480px at 50% 50%, rgba(0,0,0,.8) 0, rgba(0,0,0,.5) 55%, transparent 100%); }
+.como > *:not(.grid-bg) { position: relative; z-index: 1; }
+.steps { display: flex; gap: 24px; align-items: center; width: 100%; }
+.step { width: 392px; height: 440px; padding: 28px 32px 32px; border-radius: 24px; display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--color-surface); box-shadow: var(--shadow-card); }
+.step .t-number { color: var(--color-border); transition: color 400ms; }
+.step__body { display: flex; flex-direction: column; gap: 16px; } .step__body p { color: var(--color-muted); }
+.step--feat { width: 480px; height: auto; flex: none; padding: 12px 12px 36px; border-radius: 28px; justify-content: flex-start; gap: 28px; }
+.step--feat .step__img { height: 280px; border-radius: 16px; overflow: hidden; }
+.step--feat .step__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.step--feat .step__body { padding: 0 24px; gap: 20px; }
+.step__row { display: flex; justify-content: space-between; align-items: center; }
+.step__row .t-label { color: var(--color-muted); }
+.step--feat p { color: var(--color-muted); }
+
+/* 4.5 Producto (oscuro): panel 1408 × 1360, radio 28, padding 120 0 96, gap 72 */
+.producto { position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; background: var(--color-bg);
+  padding: 120px 0 96px; display: flex; flex-direction: column; align-items: center; gap: 72px; }
+.producto .atmos { --ay: -120px; --H: 1592; height: 1592px; }          /* «Gradient / Focus» 1440×1592 */
+.producto > *:not(.atmos) { position: relative; z-index: 1; }
+.legend { display: flex; gap: 64px; }
+.legend__item .kv__badge { align-self: center; width: auto; margin: 0; }
+.legend__item { width: 440px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; color: var(--color-muted); }
+
+/* Laptop en CSS (no hay imagen): lid 1088×728 + base 1260×22 */
+.laptop { display: flex; flex-direction: column; align-items: center; width: 1260px; max-width: 100%; }
+.laptop__lid { width: 1088px; max-width: 100%; height: 728px; padding: 16px; border-radius: 26px; background: #141C1E; border: 1.5px solid #3A474B; }
+.laptop__screen { width: 100%; height: 100%; border-radius: 10px; overflow: hidden; background: var(--klear-mist); display: flex; flex-direction: column; }
+.laptop__bar { height: 44px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 18px; background: var(--klear-porcelain); border-bottom: 1px solid var(--klear-frost); }
+.laptop__bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--klear-frost); }
+.laptop__url { flex: 1; display: flex; justify-content: center; padding-right: 46px; }
+.laptop__url span { padding: 5px 16px; border-radius: 999px; background: var(--klear-mist); color: var(--klear-petrol-slate); }
+.laptop__stage { flex: 1; min-height: 0; display: flex; justify-content: center; gap: 40px; padding-top: 28px; background: var(--klear-mist); }
+.laptop__base { position: relative; width: 1260px; max-width: 100%; height: 22px; border-radius: 2px 2px 22px 22px; background: linear-gradient(to bottom, #3D4A4F, #171F21); }
+.laptop__base::before { content: ""; position: absolute; top: 0; left: 50%; margin-left: -80px; width: 160px; height: 7px; border-radius: 4px; background: #1A2225; }
+
+/* 4.6 Para wallets */
+.wallets { padding: 160px 64px; display: flex; flex-direction: column; gap: 72px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; width: 100%; }
+.stat { height: 232px; padding: 24px 28px 28px; border-radius: 20px; display: flex; flex-direction: column; justify-content: space-between; background: var(--color-surface); box-shadow: var(--shadow-card); }
+.stat .t-label { color: var(--color-muted); } .stat p { color: var(--color-muted); }
+.stat__value { display: flex; flex-direction: column; gap: 8px; }
+.stat .t-stat { font-variant-numeric: tabular-nums; color: var(--color-text); }
+
+/* 4.7 Cierre + footer */
+.end-wrap { padding: 16px 16px 8px; }
+.cierre { position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; height: 600px; background: var(--color-bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; text-align: center; }
+.cierre .atmos { --ay: -170px; }
+.cierre > *:not(.atmos) { position: relative; z-index: 1; }
+.cierre .sub { color: var(--color-muted); }
+.cierre__ctas { display: flex; gap: 12px; }
+.footer { display: flex; justify-content: space-between; align-items: flex-start; height: 180px; padding: 68px 64px 0; }
+.footer__links { display: flex; gap: 40px; font: 400 14px/20px var(--font-body); }
+.footer__links a { background: linear-gradient(currentColor, currentColor) left 100% / 0 1px no-repeat; transition: background-size 240ms var(--ease-soft); padding-bottom: 2px; }
+.footer__links a:hover { background-size: 100% 1px; }
+.footer .t-label { color: var(--color-muted); }
+
+/* ───────────────── 5. Visor de muestra (HTML estático dentro del laptop / de «Con Klear») ─────────────────
+   Medidas de klear-viewer.css (420 px). En la web real, el visor vive en /app; aquí es una maqueta de marketing. Clases con prefijo .kv. */
+.kv { width: 420px; display: flex; flex-direction: column; gap: 24px; flex: none; color: var(--klear-obsidian); font: 400 14px/20px var(--font-body); }
+.kv.theme-light { background: transparent; }
+.kv__top { display: flex; justify-content: space-between; align-items: center; height: 28px; }
+.kv__brand { display: flex; align-items: center; gap: 8px; font: 700 20px/28px var(--font-body); letter-spacing: -0.03em; }
+.kv__brand svg { height: 20px; width: auto; }
+.kv__net { font: 500 12px/16px var(--font-mono); letter-spacing: .10em; text-transform: uppercase; color: var(--color-muted); }
+.kv h1 { font: 500 28px/36px var(--font-body); letter-spacing: -0.03em; }
+.kv__card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.kv__card--raw { border: 1px dashed var(--color-raw-text); }
+.kv__card h2 { font: 500 24px/32px var(--font-body); letter-spacing: -0.01em; }
+.kv__badge { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 8px 16px 8px 12px; border-radius: 999px; border: 1px solid transparent; font: 500 14px/20px var(--font-body); }
+.kv__badge svg { width: 16px; height: 16px; flex: none; }
+.kv__badge--described { background: var(--color-described-bg); color: var(--color-described-text); border-color: var(--color-described-border); }
+.kv__badge--raw { background: var(--color-raw-bg); color: var(--color-raw-text); border: 1px dashed var(--color-raw-text); }
+.kv__amount { display: flex; flex-direction: column; gap: 4px; }
+.kv__amount .l { color: var(--color-muted); }
+.kv__amount .v { font: 500 40px/48px var(--font-body); letter-spacing: -0.03em; }
+.kv hr { border: 0; height: 1px; background: var(--color-border); margin: 0; }
+.kv dl { margin: 0; } .kv__row { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px; padding: 12px 0; }
+.kv dt { color: var(--color-muted); } .kv dd { margin: 0; font-weight: 500; text-align: right; } .kv dd.m { font: 400 14px/20px var(--font-mono); }
+.kv__note { color: var(--color-muted); }
+.legend .kv__badge--described, .legend .kv__badge--raw { /* insignias de la leyenda sobre oscuro */ }
+
+/* ───────────────── 6. Revelado / movimiento (los valores y la lógica están en SPEC.md §9 y landing-motion.js) ───────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* 6.1 Reveal: los 3 planos se arman al cargar (data-reveal-logo en el <svg>); .path = 3 paths en orden back, mid, front */
+  .js .reveal-logo path { transform-box: fill-box; animation: plane-in 760ms var(--ease-out) both; }
+  .js .reveal-logo path:nth-of-type(1) { --from: 34px; animation-delay: 80ms; }
+  .js .reveal-logo path:nth-of-type(2) { --from: -17px; animation-delay: 200ms; }
+  .js .reveal-logo path:nth-of-type(3) { --from: -34px; animation-delay: 320ms; }
+  @keyframes plane-in { from { opacity: 0; transform: translateX(var(--from)); } to { opacity: 1; transform: none; } }
+
+  /* 6.2 Titular del hero: línea a línea */
+  .js [data-hero-line] { animation: line-in 900ms var(--ease-out) both; animation-delay: calc(280ms + var(--i, 0) * 110ms); }
+  @keyframes line-in { from { opacity: 0; transform: translateY(26px); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+
+  /* 6.3 Blobs de la atmósfera: deriva lenta (solo transform; el blur es estático) */
+  .atmos.klear-atmos > .b { animation: drift var(--dur, 34s) ease-in-out infinite alternate; animation-delay: var(--del, 0s); }
+  .atmos.klear-atmos > .b:nth-of-type(1) { --dx: 70px;  --dy: -34px; --sc: 1.06; --dur: 38s; }
+  .atmos.klear-atmos > .b:nth-of-type(2) { --dx: -90px; --dy: 40px;  --sc: 1.10; --dur: 31s; --del: -9s; }
+  .atmos.klear-atmos > .b:nth-of-type(3) { --dx: 60px;  --dy: 52px;  --sc: 1.14; --dur: 26s; --del: -4s; }
+  .atmos.klear-atmos > .b:nth-of-type(4) { --dx: 44px;  --dy: 30px;  --sc: 1.05; --dur: 44s; --del: -15s; }
+  @keyframes drift { from { translate: 0 0; scale: 1; } to { translate: var(--dx) var(--dy); scale: var(--sc); } }
+  .is-paused .atmos.klear-atmos > .b, .tab-hidden .atmos.klear-atmos > .b { animation-play-state: paused; }
+
+  /* 6.4 Aparición al scroll (motion.js añade .in; sin JS no se oculta nada) */
+  .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
+  .js [data-reveal].in { opacity: 1; transform: none; }
+
+  /* 6.5 Hover de tarjetas: lift + sombra + tilt (--rx/--ry los pone motion.js) */
+  .tilt { transform-style: preserve-3d; transition: transform 420ms var(--ease-soft), box-shadow 420ms var(--ease-soft); will-change: transform; }
+  @media (hover: hover) {
+    .tilt:hover { transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); box-shadow: var(--shadow-card-hover); transition: transform 120ms linear, box-shadow 420ms var(--ease-soft); }
+  }
+
+  /* 6.5b Resplandor que sigue al puntero / al dedo en el hero (--gx/--gy en px dentro del hero; motion.js) */
+  .hero::after { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none; opacity: var(--glow, 0); transition: opacity 500ms;
+    background: radial-gradient(360px circle at var(--gx, 70%) var(--gy, 40%), rgba(184,201,199,.14), transparent 70%); mix-blend-mode: screen; }
+
+  /* 6.6 Paralaje del vidrio (--px/--py ∈ [−1, 1] los pone motion.js en .hero) */
+  .hero__img { transform: translate3d(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -12px), 0) scale(1.04); transition: transform 90ms linear; }
+  .hero .atmos { translate: calc(var(--px, 0) * 6px) calc(var(--py, 0) * 4px); }
+}
+/* Problema + Cómo funciona con scroll: ver §7 */
+
+/* ───────────────── 7. Scrollytelling (desktop) — --p ∈ [0, 1] lo escribe motion.js en la sección ───────────────── */
+.scrolly { position: relative; }
+.js .is-pinned .scrolly { height: calc(100svh + 170svh); }                     /* altura de recorrido (derivado) */
+.js .is-pinned .scrolly__pin { position: sticky; top: 96px; }
+.js .problema.is-pinned .compare__card { height: min(760px, calc(100svh - 120px)); }
+.js .problema.is-pinned { padding-bottom: 0; }
+
+/* Problema: un frame 0→1 en el que un barrido recorre el XDR y el visor Klear se arma pieza a pieza */
+.problema { --p: 1; }
+.js .problema.is-scrolly { --p: 0; }
+.kv-step { --k: clamp(0, calc((var(--p) - var(--s, 0)) * 9), 1); opacity: var(--k); transform: translateY(calc((1 - var(--k)) * 14px)); }
+.xdr { --scan: calc(clamp(0, (var(--p) - .12) / .66, 1) * 100%); }
+.js .problema.is-scrolly .xdr .xdr__text { -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,.16) var(--scan), #000 var(--scan)); mask-image: linear-gradient(to bottom, rgba(0,0,0,.16) var(--scan), #000 var(--scan)); }
+.xdr__scan { position: absolute; left: 0; right: 0; top: var(--scan); height: 2px; z-index: 2; opacity: 0; pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--klear-steel-blue), transparent); box-shadow: 0 0 24px 4px rgba(96,122,130,.45); }
+.js .problema.is-scrolly .xdr__scan { opacity: calc(clamp(0, (var(--p) - .1) * 20, 1) * clamp(0, (.84 - var(--p)) * 20, 1)); }
+
+/* Cómo funciona: --step = 0|1|2 (paso activo) */
+.como .step { transition: transform 500ms var(--ease-out), opacity 500ms, box-shadow 500ms; }
+.js .como.is-scrolly .step { opacity: .5; transform: scale(.975); }
+.js .como.is-scrolly .step.is-active { opacity: 1; transform: none; box-shadow: var(--shadow-card-hover); }
+.js .como.is-scrolly .step.is-active .t-number { color: var(--klear-glacier-sage); }
+.js .como.is-scrolly .step--feat .step__img img { transform: scale(1.07); filter: blur(5px) saturate(.8); transition: transform 900ms var(--ease-out), filter 900ms var(--ease-out); }
+.js .como.is-scrolly .step--feat.is-active .step__img img { transform: none; filter: none; }
+.como__progress { display: none; gap: 8px; width: 400px; }
+.js .como.is-pinned .como__progress { display: flex; }
+.como__progress i { flex: 1; height: 2px; border-radius: 2px; background: var(--color-border); position: relative; overflow: hidden; }
+.como__progress i::after { content: ""; position: absolute; inset: 0; background: var(--klear-steel-blue); transform-origin: left; transform: scaleX(var(--f, 0)); }
+
+/* ───────────────── 8. Responsive ───────────────── */
+@media (max-width: 1279px) and (min-width: 768px) {    /* tablet — DERIVADO (no hay frame en Figma) */
+  .t-display { font-size: 68px; line-height: 72px; } .t-h2 { font-size: 44px; line-height: 48px; }
+  .problema, .como, .wallets { padding-left: 32px; padding-right: 32px; }
+  .compare { grid-template-columns: 1fr; } .compare__card { height: 640px; }
+  .steps { flex-wrap: wrap; justify-content: center; } .step { width: calc(50% - 12px); } .step--feat { width: 100%; order: -1; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .laptop { transform: scale(.82); transform-origin: top center; margin-bottom: -120px; }
+}
+@media (max-width: 767px) {                             /* móvil 390 — hero y «Cómo funciona» medidos de Figma; el resto DERIVADO */
+  .hero-wrap { padding: 8px; }
+  .hero { min-height: 780px; border-radius: 24px; padding: 68px 12px 28px; }       /* 12 + 56 de nav */
+  .nav { top: 20px; width: calc(100% - 40px); height: 56px; padding: 0 6px 0 18px; }
+  .nav.is-compact { top: 8px; width: calc(100% - 24px); height: 48px; }
+  .nav__links, .nav .btn { display: none; }
+  .nav__menu { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.078); border: 0; color: var(--klear-mist); }
+  .nav.is-compact .nav__menu { width: 38px; height: 38px; }
+  .hero__img { width: 880px; height: 495px; top: 48px; right: -134px; }
+  .hero .atmos { --ay: -60px; left: -700px; margin-left: 0; }
+  .hero__veil { background: linear-gradient(to bottom, rgba(11,20,22,0) 25%, rgba(11,20,22,.85) 55%, rgba(11,20,22,.95) 100%); }
+  .hero__inner { padding: 0 12px; } .hero__content { gap: 24px; width: 100%; }
+  .hero__content .t-display { font: 400 38px/42px var(--font-body); letter-spacing: -0.035em; }
+  .hero__content .t-lead { font: 400 16px/24px var(--font-body); letter-spacing: 0; }
+  .hero__ctas { flex-direction: column; gap: 10px; width: 100%; } .hero__ctas .btn { width: 100%; }
+
+  .t-h2 { font: 400 34px/38px var(--font-body); letter-spacing: -0.03em; }
+  .sec-head { flex-direction: column; align-items: flex-start; gap: 20px; } .sec-head__right { width: 100%; gap: 20px; }
+  .como { padding: 88px 20px; gap: 40px; }
+  .steps { flex-direction: column; gap: 16px; align-items: stretch; }
+  .step { width: 100%; height: auto; min-height: 300px; gap: 24px; }
+  .step .t-number { font-size: 96px; }
+  .step--feat { padding: 10px 10px 28px; border-radius: 24px; gap: 20px; } .step--feat .step__img { height: 200px; border-radius: 14px; } .step--feat .step__body { padding: 0 18px; gap: 14px; }
+  .step--feat .t-h2-m { font: 500 22px/28px var(--font-body); letter-spacing: -0.015em; } .step--feat p { font: 400 14px/20px var(--font-body); }
+  .como__progress { display: none; }
+
+  .problema { padding: 88px 20px 40px; gap: 40px; }                                  /* derivado */
+  .compare { grid-template-columns: minmax(0, 1fr); gap: 16px; } .compare__card { min-width: 0; } .compare__card { height: auto; min-height: 420px; padding: 24px; border-radius: 24px; }
+  .xdr { min-height: 260px; max-height: 300px; } .stage { padding: 16px 12px; } .kv { width: 100%; flex: 1 1 auto; max-width: 420px; } .kv h1 { font-size: 24px; line-height: 30px; } .kv__amount .v { font-size: 30px; line-height: 36px; } .compare__top .kicker { white-space: nowrap; } .compare__top { gap: 12px; }
+  .producto { padding: 88px 0 56px; gap: 40px; border-radius: 24px; }                 /* derivado: sin laptop, un solo visor */
+  .laptop { width: 100%; } .laptop__lid { height: auto; padding: 8px; border-radius: 18px; } .laptop__base { display: none; }
+  .laptop__stage { padding: 20px 16px; gap: 0; } .laptop__stage .kv:nth-child(2) { display: none; } .laptop__bar { display: none; }
+  .legend { flex-direction: column; gap: 32px; } .legend__item { width: 100%; padding: 0 20px; }
+  .wallets { padding: 88px 20px; gap: 40px; } .stats { grid-template-columns: 1fr 1fr; gap: 12px; } .stat { height: 176px; padding: 20px; } .t-stat { font-size: 32px; line-height: 36px; }
+  .end-wrap { padding: 8px 8px 0; } .cierre { height: auto; min-height: 520px; padding: 64px 20px; border-radius: 24px; }
+  .cierre .t-display { font: 400 38px/42px var(--font-body); letter-spacing: -0.035em; } .cierre__ctas { flex-direction: column; width: 100%; } .cierre__ctas .btn { width: 100%; }
+  .footer { flex-direction: column; align-items: flex-start; gap: 24px; height: auto; padding: 32px 20px 40px; } .footer__links { gap: 24px; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav, .btn, .tilt { transition: none; }
+}
