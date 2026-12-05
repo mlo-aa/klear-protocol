@@ -1,0 +1,32 @@
+/* Additions on top of design/landing/landing.css (which stays untouched). */
+html:has(body.landing-body) { color-scheme: light; }
+.landing { overflow-x: clip; }
+.landing [id] { scroll-margin-top: 80px; }
+.landing .btn--start { align-self: flex-start; }
+
+/* The sweep line and its mask must measure the same box, not the overflowing text. */
+.xdr .xdr__text { position: absolute; inset: 0; padding: 28px; overflow: hidden; }
+
+/* The sample viewer is a picture of the product: its titles are not page headings. */
+.kv .kv__title { font: 500 28px/36px var(--font-body); letter-spacing: -0.03em; }
+.kv .kv__card-title { font: 500 24px/32px var(--font-body); letter-spacing: -0.01em; }
+
+/* Mobile menu (derived: the design only draws the button). */
+.nav-menu { display: none; }
+
+@media (max-width: 767px) {
+  .kv .kv__title { font-size: 24px; line-height: 30px; }
+  .nav-menu { position: fixed; z-index: 49; top: 84px; left: 20px; right: 20px; display: flex; flex-direction: column; gap: 4px;
+    padding: 12px; border-radius: 24px; background: rgba(11,20,22,.94); border: 1px solid rgba(255,255,255,.14);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .nav.is-compact + .nav-menu { top: 64px; left: 12px; right: 12px; }
+  .nav-menu a:not(.btn) { padding: 12px; font: 400 16px/24px var(--font-body); }
+  .nav-menu .btn { margin-top: 8px; }
+
+  /* Mobile mockup: no button under «Cómo funciona». */
+  .como .sec-head__right .btn { display: none; }
+  .producto .sec-head { padding: 0 12px; }
+  .producto .t-h2 { font-size: min(32px, 8.2vw); }
+  .stats .stat { padding: 20px 16px; }
+  .stats .t-stat { font-size: min(25px, 6.4vw); white-space: nowrap; }
+}

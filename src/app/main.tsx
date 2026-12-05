@@ -1,23 +1,17 @@
-import init from "@stellar/stellar-xdr-json";
-import wasmUrl from "@stellar/stellar-xdr-json/stellar_xdr_json_bg.wasm?url";
-import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
 // Self-hosted fonts: no request leaves the machine.
 import "@fontsource/space-grotesk/400.css";
 import "@fontsource/space-grotesk/500.css";
 import "@fontsource/space-grotesk/700.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
-import "../../design/texture/klear-atmosphere.css";
 import "../ui/tokens/tokens.css";
-import "../ui/styles.css";
 
-// The XDR codec is a local wasm file; the app imports the engine only after it is ready.
-await init(wasmUrl);
-const { App } = await import("./App");
+// Two routes, no router: "/" is the landing, "/app" the viewer. Each one loads its own CSS,
+// because the viewer styles use global selectors, and only the viewer downloads the wasm codec.
+const { pathname, search, hash } = window.location;
+const viewer = pathname === "/app" || pathname.startsWith("/app/");
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+// Viewer links shared before the landing existed (/?caso=…) keep working.
+if (!viewer && /[?&](caso|lang|parte)=/.test(search)) window.location.replace(`/app${search}${hash}`);
+else if (viewer) void import("./viewer");
+else void import("../landing");
